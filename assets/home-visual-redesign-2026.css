@@ -195,3 +195,9 @@ html.theme-light .mh-home .mh-nav-links a:focus-visible,
 html.theme-light .mh-home .mh-profile-links a:hover,
 html.theme-light .mh-home .mh-footer-links a:hover,
 html.theme-light .mh-home .legal-footer-2026 a:hover {color:#075f64}
+
+
+/* WCAG AA fixes found by the 2026-11-29 light-theme contrast audit. */
+html.theme-light .mh-home .mh-lead strong {color:#122237}
+html.theme-light .mh-home .mh-core b {color:#075f64}
+html.theme-light .mh-home .legal-footer-2026 a {color:#40566f}

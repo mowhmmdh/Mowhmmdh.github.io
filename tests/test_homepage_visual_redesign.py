@@ -467,5 +467,32 @@ class HomepagePreviewWorkflowTests(unittest.TestCase):
         self.assertNotIn("contents: write", workflow)
 
 
+    def test_light_theme_emphasis_core_and_legal_links_meet_wcag_aa(self):
+        rules = (
+            "html.theme-light .mh-home .mh-lead strong {color:#122237}",
+            "html.theme-light .mh-home .mh-core b {color:#075f64}",
+            "html.theme-light .mh-home .legal-footer-2026 a {color:#40566f}",
+        )
+        for rule in rules:
+            with self.subTest(rule=rule):
+                self.assertIn(rule, HOME_CSS)
+
+        # These were the actual low-contrast foregrounds before the repair.
+        self.assertLess(_contrast_ratio("#edf4ff", "#f4f7fb"), 4.5)
+        self.assertLess(_contrast_ratio("#087d83", "#e4eef8"), 4.5)
+        self.assertLess(_contrast_ratio("#92a5bc", "#f4f7fb"), 4.5)
+
+        self.assertGreaterEqual(_contrast_ratio("#122237", "#f4f7fb"), 4.5)
+        self.assertGreaterEqual(_contrast_ratio("#075f64", "#e4eef8"), 4.5)
+        self.assertGreaterEqual(_contrast_ratio("#40566f", "#ffffff"), 4.5)
+        self.assertIn("async function inspectLightTheme(page)", BROWSER_QA)
+        for selector in (".mh-lead strong", ".mh-core b", ".legal-footer-2026 a"):
+            with self.subTest(selector=selector):
+                self.assertIn(selector, BROWSER_QA)
+        self.assertIn("sample.minContrast < 4.5", BROWSER_QA)
+        self.assertIn("homepage-' + spec.name + '-light.png", BROWSER_QA)
+
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

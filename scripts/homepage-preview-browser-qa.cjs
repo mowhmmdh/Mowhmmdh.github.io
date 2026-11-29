@@ -9,6 +9,60 @@ const viewports = [
   { name: 'mobile', width: 390, height: 844 }
 ];
 
+async function inspectLightTheme(page) {
+  return page.evaluate(() => {
+    const parseRgb = value => {
+      const match = /^rgba?\\(\\s*([\\d.]+)[,\\s]+([\\d.]+)[,\\s]+([\\d.]+)/i.exec(value || '');
+      return match ? match.slice(1, 4).map(Number) : null;
+    };
+    const luminance = value => {
+      const channels = parseRgb(value);
+      if (!channels) return null;
+      const linear = channels.map(channel => {
+        const normalized = channel / 255;
+        return normalized <= 0.04045
+          ? normalized / 12.92
+          : Math.pow((normalized + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+    };
+    const contrast = (foreground, background) => {
+      const first = luminance(foreground);
+      const second = luminance(background);
+      if (first === null || second === null) return null;
+      return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+    };
+    const bodyBackground = getComputedStyle(document.body).backgroundColor;
+    const sample = (selector, backgrounds) => {
+      const element = document.querySelector(selector);
+      const foreground = element ? getComputedStyle(element).color : null;
+      const ratios = backgrounds.map(background => ({
+        background,
+        ratio: foreground ? contrast(foreground, background) : null
+      }));
+      const validRatios = ratios.map(item => item.ratio).filter(Number.isFinite);
+      return {
+        selector,
+        found: !!element,
+        foreground,
+        ratios,
+        minContrast: validRatios.length === ratios.length && ratios.length
+          ? Math.min(...validRatios)
+          : null
+      };
+    };
+    return {
+      bodyBackground,
+      bodyColor: getComputedStyle(document.body).color,
+      samples: [
+        sample('.mh-lead strong', [bodyBackground]),
+        sample('.mh-core b', ['rgb(255, 255, 255)', 'rgb(228, 238, 248)']),
+        sample('.legal-footer-2026 a', ['rgb(255, 255, 255)', bodyBackground])
+      ]
+    };
+  });
+}
+
 async function main() {
   const browser = await chromium.launch({ headless: true });
   const results = [];
@@ -202,6 +256,23 @@ async function main() {
       await themeToggle.click();
       const lightEnabled = await page.evaluate(() => document.documentElement.classList.contains('theme-light'));
       if (!lightEnabled) throw new Error(spec.name + ': light theme did not activate.');
+
+      const lightThemeAudit = await inspectLightTheme(page);
+      if (lightThemeAudit.bodyBackground !== 'rgb(244, 247, 251)') {
+        throw new Error(spec.name + ': light page surface did not apply: ' + JSON.stringify(lightThemeAudit));
+      }
+      const contrastFailures = lightThemeAudit.samples.filter(sample =>
+        !sample.found || !Number.isFinite(sample.minContrast) || sample.minContrast < 4.5
+      );
+      if (contrastFailures.length) {
+        throw new Error(spec.name + ': light-theme WCAG AA contrast regression: ' + JSON.stringify(contrastFailures));
+      }
+      await page.screenshot({
+        path: 'qa-artifacts/homepage-' + spec.name + '-light.png',
+        fullPage: true,
+        animations: 'disabled'
+      });
+
       await themeToggle.click();
       const lightStillEnabled = await page.evaluate(() => document.documentElement.classList.contains('theme-light'));
       if (lightStillEnabled) throw new Error(spec.name + ': dark theme did not restore.');
@@ -215,7 +286,7 @@ async function main() {
         fullPage: true,
         animations: 'disabled'
       });
-      results.push({ viewport: spec.name, ...snapshot, pageErrors });
+      results.push({ viewport: spec.name, ...snapshot, lightThemeAudit, pageErrors });
       await page.close();
     }
 
