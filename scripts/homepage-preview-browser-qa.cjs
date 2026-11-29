@@ -12,7 +12,7 @@ const viewports = [
 async function inspectLightTheme(page) {
   return page.evaluate(() => {
     const parseRgb = value => {
-      const match = /^rgba?\\(\\s*([\\d.]+)[,\\s]+([\\d.]+)[,\\s]+([\\d.]+)/i.exec(value || '');
+      const match = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i.exec(value || '');
       return match ? match.slice(1, 4).map(Number) : null;
     };
     const luminance = value => {
