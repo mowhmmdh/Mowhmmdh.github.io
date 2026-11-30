@@ -159,6 +159,9 @@ const viewports = [
           const ctaResponse = snapshot.ctaHref
             ? await page.request.get(new URL(snapshot.ctaHref, base).href)
             : null;
+          const expectedCtaPreviewHref = spec.ctaHref.replace(/\.html$/, '');
+          const ctaHrefMatches = snapshot.ctaHref === spec.ctaHref ||
+            snapshot.ctaHref === expectedCtaPreviewHref;
           const checks = {
             http200: response?.status() === 200,
             localizedDirection: snapshot.lang === spec.lang && snapshot.dir === spec.dir,
@@ -172,7 +175,7 @@ const viewports = [
               snapshot.schemaTypes.includes('Article') &&
               snapshot.schemaTypes.includes('BreadcrumbList'),
             oneStaticConversionCta: snapshot.ctaCount === 1 &&
-              snapshot.ctaHref === spec.ctaHref &&
+              ctaHrefMatches &&
               snapshot.ctaLabel === spec.ctaLabel &&
               snapshot.ctaConversion === 'mobile_service_request' &&
               ctaResponse?.status() === 200,
@@ -195,7 +198,12 @@ const viewports = [
           }
 
           await page.screenshot({
-            path: 'qa-artifacts/fortigate-policy-' + spec.locale + '-' + viewport.name + '.png',
+            path: 'qa-artifacts/fortigate-policy-' + spec.locale + '-' + viewport.name + '-viewport.png',
+            fullPage: false,
+            animations: 'disabled'
+          });
+          await page.screenshot({
+            path: 'qa-artifacts/fortigate-policy-' + spec.locale + '-' + viewport.name + '-full.png',
             fullPage: true,
             animations: 'disabled'
           });
