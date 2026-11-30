@@ -1,0 +1,144 @@
+name: FortiGate Policy Article Static Enhancement QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "blog/fortigate-firewall-policy-design.html"
+      - "en-blog/fortigate-firewall-policy-design.html"
+      - "tests/test_fortigate_policy_static_enhancements.py"
+      - "scripts/fortigate-policy-browser-qa.cjs"
+      - ".github/workflows/fortigate-policy-static-enhancement.yml"
+      - "assets/site-bundle.css"
+      - "assets/site-final-quality-2026.css"
+      - "assets/site-theme.js"
+      - "fonts/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fortigate-policy-static-enhancement-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Run focused source regression tests
+        run: python3 -m unittest discover -s tests -p "test_fortigate_policy_static_enhancements.py" -v
+
+  browser-and-lighthouse:
+    needs: regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PREVIEW_URL: https://deploy-preview-${{ github.event.pull_request.number }}--mowhmmdh.netlify.app
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install pinned free browser and Lighthouse tooling
+        run: npm install --global playwright@1.56.1 lighthouse@13.6.0 @sentry/node@11.13.0 @sentry/core@11.13.0
+      - name: Install Chromium
+        run: playwright install --with-deps chromium
+      - name: Wait for both Netlify deploy-preview pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in /blog/fortigate-firewall-policy-design.html /en-blog/fortigate-firewall-policy-design.html; do
+            ready=false
+            for attempt in {1..48}; do
+              code=$(curl -L -s -o /dev/null -w '%{http_code}' "${PREVIEW_URL}${path}" || true)
+              if [ "$code" = "200" ]; then ready=true; break; fi
+              sleep 5
+            done
+            if [ "$ready" != "true" ]; then
+              echo "Netlify deploy preview did not return HTTP 200: ${PREVIEW_URL}${path}"
+              exit 1
+            fi
+          done
+      - name: Run Persian and English desktop/mobile Chromium checks
+        id: browser_qa
+        run: |
+          mkdir -p qa-artifacts
+          NODE_PATH="$(npm root -g)" node scripts/fortigate-policy-browser-qa.cjs
+      - name: Resolve immutable Netlify deploy permalink for Lighthouse
+        env:
+          NETLIFY_DEPLOY_ID: ${{ steps.browser_qa.outputs.netlify_deploy_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="$PREVIEW_URL"
+          if [[ -n "$NETLIFY_DEPLOY_ID" ]]; then
+            target="https://${NETLIFY_DEPLOY_ID}--mowhmmdh.netlify.app"
+            echo "Using immutable Netlify deploy permalink for Lighthouse."
+          else
+            echo "No Netlify CDP deploy ID was detected; using the standard preview."
+          fi
+          for path in /blog/fortigate-firewall-policy-design.html /en-blog/fortigate-firewall-policy-design.html; do
+            code=$(curl -L -s -o /dev/null -w '%{http_code}' "${target}${path}" || true)
+            if [ "$code" != "200" ]; then
+              echo "Lighthouse target did not return HTTP 200: ${target}${path}"
+              exit 1
+            fi
+          done
+          echo "LIGHTHOUSE_BASE_URL=$target" >> "$GITHUB_ENV"
+      - name: Run mobile Lighthouse for both locales
+        run: |
+          lighthouse "$LIGHTHOUSE_BASE_URL/blog/fortigate-firewall-policy-design.html" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=qa-artifacts/lighthouse-fa-mobile.json --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage' --quiet
+          lighthouse "$LIGHTHOUSE_BASE_URL/en-blog/fortigate-firewall-policy-design.html" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=qa-artifacts/lighthouse-en-mobile.json --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage' --quiet
+      - name: Run desktop Lighthouse for both locales
+        run: |
+          lighthouse "$LIGHTHOUSE_BASE_URL/blog/fortigate-firewall-policy-design.html" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=qa-artifacts/lighthouse-fa-desktop.json --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage' --quiet
+          lighthouse "$LIGHTHOUSE_BASE_URL/en-blog/fortigate-firewall-policy-design.html" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=qa-artifacts/lighthouse-en-desktop.json --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage' --quiet
+      - name: Report Lighthouse scores and metrics
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const reports = [
+            ['fa-mobile', 'qa-artifacts/lighthouse-fa-mobile.json'],
+            ['en-mobile', 'qa-artifacts/lighthouse-en-mobile.json'],
+            ['fa-desktop', 'qa-artifacts/lighthouse-fa-desktop.json'],
+            ['en-desktop', 'qa-artifacts/lighthouse-en-desktop.json']
+          ];
+          for (const [profile, file] of reports) {
+            const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+            const categories = report.categories || {};
+            const scores = {};
+            for (const key of ['performance', 'accessibility', 'best-practices', 'seo']) {
+              const score = categories[key]?.score;
+              if (typeof score !== 'number' || !Number.isFinite(score)) {
+                throw new Error(profile + ': missing or invalid Lighthouse category ' + key);
+              }
+              scores[key] = Math.round(score * 100);
+            }
+            const audits = report.audits || {};
+            console.log(JSON.stringify({
+              profile,
+              scores,
+              metrics: {
+                fcp: audits['first-contentful-paint']?.displayValue || null,
+                lcp: audits['largest-contentful-paint']?.displayValue || null,
+                tbt: audits['total-blocking-time']?.displayValue || null,
+                cls: audits['cumulative-layout-shift']?.displayValue || null
+              },
+              note: 'Preview lab data only; SEO is not production indexability evidence because Netlify previews send noindex. Performance is reported, not used to claim that this focused script removal resolves all page TBT.'
+            }, null, 2));
+          }
+          NODE
+      - name: Upload browser screenshots, report and Lighthouse JSON
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fortigate-policy-static-enhancement-qa
+          path: qa-artifacts/
+          if-no-files-found: warn
+          retention-days: 14
