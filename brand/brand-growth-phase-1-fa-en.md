@@ -408,7 +408,7 @@ The owner confirmed that they are still employed at Mahax and that the start dat
 - Provide Help Desk support and support IT infrastructure operations at the head office and multiple branches, including airport locations.
 - Support network and passive infrastructure operations.
 - Troubleshoot and support CCTV systems.
-- Designed and developed the websites `mahexservices.ir` and `mahexcrm.ir`, as stated in the owner's CV.
+- Personally designed and developed the websites `mahexservices.ir` and `mahexcrm.ir`, as confirmed by the owner.
 - Provide IT support to affiliated companies.
 
 ### نقش فعلی — پیش‌نویس فارسی
@@ -419,14 +419,14 @@ The owner confirmed that they are still employed at Mahax and that the start dat
 - ارائه خدمات HelpDesk و پشتیبانی عملیات زیرساخت IT در دفتر مرکزی و چند شعبه، از جمله شعب فرودگاهی.
 - پشتیبانی شبکه و زیرساخت Passive.
 - عیب‌یابی و پشتیبانی سامانه‌های دوربین مداربسته.
-- طراحی و توسعه وب‌سایت‌های `mahexservices.ir` و `mahexcrm.ir`، مطابق اطلاعات رزومه.
+- طراحی و توسعه شخصی وب‌سایت‌های `mahexservices.ir` و `mahexcrm.ir`، طبق تأیید مالک رزومه.
 - ارائه خدمات IT به شرکت‌های تابعه.
 
 ### LinkedIn About — English (recommended)
 
 I am an IT Specialist focused on IT support, network and infrastructure operations, and practical troubleshooting.
 
-In my current role at Mahax, I support Help Desk and IT infrastructure operations across the head office and multiple branches, including airport locations. My responsibilities include network and passive infrastructure support, CCTV troubleshooting, and IT support for affiliated companies. I have also designed and developed the `mahexservices.ir` and `mahexcrm.ir` websites.
+In my current role at Mahax, I support Help Desk and IT infrastructure operations across the head office and multiple branches, including airport locations. My responsibilities include network and passive infrastructure support, CCTV troubleshooting, and IT support for affiliated companies. I personally designed and developed the `mahexservices.ir` and `mahexcrm.ir` websites.
 
 My previous experience includes IT support, website support operations, user assistance, hardware and software troubleshooting, and maintaining office IT equipment in different organizational environments.
 
@@ -441,7 +441,7 @@ GitHub: https://github.com/mowhmmdh
 
 من کارشناس فناوری اطلاعات هستم و تمرکزم بر پشتیبانی IT، عملیات شبکه و زیرساخت و عیب‌یابی عملی مسائل فنی است.
 
-در موقعیت فعلی خود در شرکت ماهکس، خدمات HelpDesk و پشتیبانی عملیات زیرساخت IT را در دفتر مرکزی و چند شعبه، از جمله شعب فرودگاهی، ارائه می‌دهم. پشتیبانی شبکه و زیرساخت Passive، عیب‌یابی سامانه‌های دوربین مداربسته و ارائه خدمات IT به شرکت‌های تابعه از جمله مسئولیت‌های من است. همچنین طراحی و توسعه وب‌سایت‌های `mahexservices.ir` و `mahexcrm.ir` را در سوابق خود دارم.
+در موقعیت فعلی خود در شرکت ماهکس، خدمات HelpDesk و پشتیبانی عملیات زیرساخت IT را در دفتر مرکزی و چند شعبه، از جمله شعب فرودگاهی، ارائه می‌دهم. پشتیبانی شبکه و زیرساخت Passive، عیب‌یابی سامانه‌های دوربین مداربسته و ارائه خدمات IT به شرکت‌های تابعه از جمله مسئولیت‌های من است. همچنین طراحی و توسعه وب‌سایت‌های `mahexservices.ir` و `mahexcrm.ir` را شخصاً انجام داده‌ام.
 
 تجربه‌های قبلی من شامل پشتیبانی IT، پشتیبانی وب‌سایت، رسیدگی به درخواست کاربران، عیب‌یابی سخت‌افزار و نرم‌افزار و نگهداری تجهیزات اداری در محیط‌های سازمانی مختلف است.
 
