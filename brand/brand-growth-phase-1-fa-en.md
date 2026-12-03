@@ -398,12 +398,12 @@ To make the next changes accurate, provide:
 
 ## 13. Owner-confirmed employment update / تأیید وضعیت شغلی
 
-The owner confirmed that they are still employed at Mahax and that the start date stated in the CV is Dey 1404. Use **Dey 1404 – Present** in Persian and **Dec 2025 – Present** as an approximate Gregorian rendering. Do not show a calculated duration; the CV's stated 11-month duration was tied to its own update date and should not be carried forward.
+The owner confirmed that they are still employed at Mahax and that the start date stated in the CV is Dey 1404. Use **Dey 1404 – Present** in Persian. For an English-language CV, use **Dec 2025 / Jan 2026 – Present** unless the exact Gregorian day is confirmed. Do not show a calculated duration; the CV's stated 11-month duration was tied to its own update date and should not be carried forward.
 
 ### Current role — English draft
 
 **IT Specialist | Mahax (Khadamat Bar Havaei Sari' Taraber Mahan)**  
-**Dec 2025 – Present | Tehran, Iran**
+**Dec 2025 / Jan 2026 – Present | Tehran, Iran**
 
 - Provide Help Desk support and support IT infrastructure operations at the head office and multiple branches, including airport locations.
 - Support network and passive infrastructure operations.
