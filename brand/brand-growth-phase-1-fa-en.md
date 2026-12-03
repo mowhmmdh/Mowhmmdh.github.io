@@ -392,3 +392,77 @@ To make the next changes accurate, provide:
 4. Any specific project photos, diagrams or results that are authorized for public release.
 
 **Current status:** this document is a planning and editorial foundation only. It does not modify production website pages or LinkedIn content.
+
+
+---
+
+## 13. Owner-confirmed employment update / تأیید وضعیت شغلی
+
+The owner confirmed that they are still employed at Mahax and that the start date stated in the CV is Dey 1404. Use **Dey 1404 – Present** in Persian and **Dec 2025 – Present** as an approximate Gregorian rendering. Do not show a calculated duration; the CV's stated 11-month duration was tied to its own update date and should not be carried forward.
+
+### Current role — English draft
+
+**IT Specialist | Mahax (Khadamat Bar Havaei Sari' Taraber Mahan)**  
+**Dec 2025 – Present | Tehran, Iran**
+
+- Provide Help Desk support and support IT infrastructure operations at the head office and multiple branches, including airport locations.
+- Support network and passive infrastructure operations.
+- Troubleshoot and support CCTV systems.
+- Designed and developed the websites `mahexservices.ir` and `mahexcrm.ir`, as stated in the owner's CV.
+- Provide IT support to affiliated companies.
+
+### نقش فعلی — پیش‌نویس فارسی
+
+**کارشناس IT | خدمات بار هوایی سریع ترابر ماهان (ماهکس)**  
+**دی ۱۴۰۴ تا کنون | تهران**
+
+- ارائه خدمات HelpDesk و پشتیبانی عملیات زیرساخت IT در دفتر مرکزی و چند شعبه، از جمله شعب فرودگاهی.
+- پشتیبانی شبکه و زیرساخت Passive.
+- عیب‌یابی و پشتیبانی سامانه‌های دوربین مداربسته.
+- طراحی و توسعه وب‌سایت‌های `mahexservices.ir` و `mahexcrm.ir`، مطابق اطلاعات رزومه.
+- ارائه خدمات IT به شرکت‌های تابعه.
+
+### LinkedIn About — English (recommended)
+
+I am an IT Specialist focused on IT support, network and infrastructure operations, and practical troubleshooting.
+
+In my current role at Mahax, I support Help Desk and IT infrastructure operations across the head office and multiple branches, including airport locations. My responsibilities include network and passive infrastructure support, CCTV troubleshooting, and IT support for affiliated companies. I have also designed and developed the `mahexservices.ir` and `mahexcrm.ir` websites.
+
+My previous experience includes IT support, website support operations, user assistance, hardware and software troubleshooting, and maintaining office IT equipment in different organizational environments.
+
+My technical toolkit includes Windows Server, Active Directory, DNS, DHCP, Linux, Wireshark, VoIP and VMware fundamentals. I have completed CCNA and Network+ training courses; I do not claim to hold the corresponding certifications unless separately verified.
+
+I value structured troubleshooting: understand the scope, collect evidence, test carefully, validate the result and document the work.
+
+Website: https://mowhmmdh.github.io/  
+GitHub: https://github.com/mowhmmdh
+
+### بخش درباره من لینکدین — فارسی (پیشنهادی)
+
+من کارشناس فناوری اطلاعات هستم و تمرکزم بر پشتیبانی IT، عملیات شبکه و زیرساخت و عیب‌یابی عملی مسائل فنی است.
+
+در موقعیت فعلی خود در شرکت ماهکس، خدمات HelpDesk و پشتیبانی عملیات زیرساخت IT را در دفتر مرکزی و چند شعبه، از جمله شعب فرودگاهی، ارائه می‌دهم. پشتیبانی شبکه و زیرساخت Passive، عیب‌یابی سامانه‌های دوربین مداربسته و ارائه خدمات IT به شرکت‌های تابعه از جمله مسئولیت‌های من است. همچنین طراحی و توسعه وب‌سایت‌های `mahexservices.ir` و `mahexcrm.ir` را در سوابق خود دارم.
+
+تجربه‌های قبلی من شامل پشتیبانی IT، پشتیبانی وب‌سایت، رسیدگی به درخواست کاربران، عیب‌یابی سخت‌افزار و نرم‌افزار و نگهداری تجهیزات اداری در محیط‌های سازمانی مختلف است.
+
+از جمله ابزارها و حوزه‌های فنی مورد استفاده یا آشنایی من می‌توان به Windows Server، Active Directory، DNS، DHCP، Linux، Wireshark، VoIP و مبانی VMware اشاره کرد. دوره‌های آموزشی CCNA و Network+ را گذرانده‌ام؛ این موارد به معنی داشتن گواهی‌نامه رسمی این دوره‌ها نیست.
+
+در حل مسائل فنی، رویکردی ساختاریافته دارم: تعیین محدوده مشکل، جمع‌آوری شواهد، آزمایش کنترل‌شده، اعتبارسنجی نتیجه و مستندسازی.
+
+وب‌سایت: https://mowhmmdh.github.io/  
+گیت‌هاب: https://github.com/mowhmmdh
+
+### Prior experience — wording guardrails
+
+- **Kimiamehr Espadana Tadbir — Website Support Specialist (Aban 1401–Azar 1402):** technical website support, user issue resolution, order coordination, content updates and initial hardware/software troubleshooting.
+- **Samt Newspaper Cultural and Press Institute — IT Help Desk Support (Farvardin 1401–Mehr 1401):** system, network and office equipment support; hardware/software repairs; publishing newspaper editions to the organization's named websites; office equipment maintenance.
+- **Ministry of Interior — IT Support Specialist (Tir 1397–Azar 1397):** internal system/network support, OS and organizational software installation, office equipment maintenance, request documentation and reporting.
+
+Use these organization names and role descriptions as shown in the CV. Do not imply employment type, seniority, management responsibility or exact technical scope beyond the source. Ask the owner before making these entries public.
+
+### Date and privacy checks
+
+- The owner confirmed current employment and the Dey 1404 start date.
+- Display the role as ongoing; do not carry the CV's historical “11 months” duration into a current profile.
+- Do not publish the CV's phone number, email, personal status, age, residence details or user identifier in public profile copy.
+- The owner should verify the English legal/brand spelling of the employer and the two website project URLs before publication.
