@@ -465,3 +465,13 @@ main#main-content > section.auto-discovery > div.discovery-grid > a.discovery-li
   padding: 4px 8px;
   line-height: 1.4;
 }
+
+
+/* Defer long technical article cards after their opening summary. */
+@supports (content-visibility: auto) {
+  main#main-content > article.card > :nth-child(n+4),
+  main#main-content article.card > :nth-child(n+4) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 180px;
+  }
+}
