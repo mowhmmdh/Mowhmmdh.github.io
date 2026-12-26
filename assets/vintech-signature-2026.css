@@ -93,3 +93,87 @@ body.vintech-modern .vt-btn:focus-visible,body.vintech-modern .vt-menu:focus-vis
 body.vintech-modern .auto-discovery .discovery-link{min-height:54px;overflow-wrap:anywhere}
 @media(max-width:680px){body.vintech-modern .vt-hero h1{max-width:15ch;margin-inline:auto;font-size:clamp(2.2rem,9.5vw,3.25rem)}body.vintech-modern .vt-hero-grid{gap:24px}body.vintech-modern .vt-hero-visual{min-height:230px}body.vintech-modern .vt-trust{gap:7px}body.vintech-modern .vt-trust span{font-size:.76rem}body.vintech-modern .vt-card:hover,body.vintech-modern .vt-expertise>div:hover,body.vintech-modern .vt-steps>div:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){body.vintech-modern .vt-card,body.vintech-modern .vt-expertise>div,body.vintech-modern .vt-steps>div,body.vintech-modern .vt-btn{transition:none!important}}
+
+
+/* Light theme repair: keep every VinTech surface on the same readable palette.
+   The previous signature layer hard-coded dark panels after the shared theme layer. */
+html.theme-light body.vintech-modern {
+  --vts-bg:#f4f7fb;
+  --vts-panel:#ffffff;
+  --vts-line:rgba(22,48,72,.14);
+  --vts-text:#172b3d;
+  --vts-muted:#52677b;
+  --vts-blue:#176f9f;
+  --vts-gold:#8a641c;
+  background:
+    radial-gradient(ellipse at 76% 0%,rgba(23,111,159,.075),transparent 36rem),
+    radial-gradient(ellipse at 8% 27%,rgba(138,100,28,.045),transparent 31rem),
+    var(--vts-bg)!important;
+  color:var(--vts-text)!important;
+}
+html.theme-light body.vintech-modern .vt-nav {
+  background:rgba(255,255,255,.92)!important;
+  border-color:var(--vts-line)!important;
+  box-shadow:0 12px 38px rgba(25,48,72,.10)!important;
+}
+html.theme-light body.vintech-modern .vt-logo,
+html.theme-light body.vintech-modern .vt-hero h1,
+html.theme-light body.vintech-modern .vt-head h2,
+html.theme-light body.vintech-modern .vt-contact h2,
+html.theme-light body.vintech-modern .vt-card h3,
+html.theme-light body.vintech-modern .vt-expertise h3,
+html.theme-light body.vintech-modern .vt-steps h3 {
+  color:var(--vts-text)!important;
+}
+html.theme-light body.vintech-modern .vt-logo span,
+html.theme-light body.vintech-modern .vt-eyebrow,
+html.theme-light body.vintech-modern .vt-kicker,
+html.theme-light body.vintech-modern .vt-card small {
+  color:var(--vts-gold)!important;
+}
+html.theme-light body.vintech-modern .vt-links a {
+  color:var(--vts-muted)!important;
+}
+html.theme-light body.vintech-modern .vt-links a:hover,
+html.theme-light body.vintech-modern .vt-links a.active {
+  color:var(--vts-text)!important;
+  background:rgba(23,111,159,.08)!important;
+}
+html.theme-light body.vintech-modern :is(.vt-card,.vt-panel,.vt-contact,.vt-cta,.vt-request-card,.vt-expertise>div,.vt-steps>div,.vt-elite-rail a,.vt-proof,.vt-stat,.vt-metric) {
+  color:var(--vts-text)!important;
+  background:linear-gradient(150deg,#fff,#edf3f8)!important;
+  border-color:var(--vts-line)!important;
+  box-shadow:0 14px 36px rgba(24,49,73,.075)!important;
+}
+html.theme-light body.vintech-modern :is(.vt-card p,.vt-panel p,.vt-contact p,.vt-cta p,.vt-request-card p,.vt-expertise p,.vt-steps p,.vt-lead,.vt-hero p,.vt-head p) {
+  color:var(--vts-muted)!important;
+}
+html.theme-light body.vintech-modern .vt-btn:not(.primary) {
+  color:var(--vts-text)!important;
+  background:#fff!important;
+  border-color:var(--vts-line)!important;
+}
+html.theme-light body.vintech-modern .vt-btn.primary {
+  color:#102233!important;
+  background:linear-gradient(125deg,#d9ad55,#f0ce83)!important;
+  border-color:transparent!important;
+}
+html.theme-light body.vintech-modern .vt-orbit {
+  background:radial-gradient(circle,#fff 0%,#edf3f8 70%)!important;
+  border-color:rgba(23,111,159,.2)!important;
+  box-shadow:0 0 70px rgba(23,111,159,.09),inset 0 0 38px rgba(23,111,159,.04)!important;
+}
+html.theme-light body.vintech-modern .vt-orbit-core {
+  color:var(--vts-text)!important;
+  background:#fff!important;
+  border-color:rgba(138,100,28,.32)!important;
+}
+html.theme-light body.vintech-modern .vt-elite-rail a {
+  color:var(--vts-muted)!important;
+}
+html.theme-light body.vintech-modern .vt-progress {
+  background:linear-gradient(90deg,#176f9f,#a77b2b)!important;
+}
+@media (max-width:680px) {
+  html.theme-light body.vintech-modern .vt-nav { background:rgba(255,255,255,.96)!important; }
+}
