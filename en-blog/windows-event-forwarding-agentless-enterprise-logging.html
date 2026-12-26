@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows Event Forwarding Without Third-Party Agents: WEF/WEC Guide | Mohammad Hossein Asgari Somarin</title>
+<meta name="description" content="A practical guide to Windows Event Forwarding and Windows Event Collector: source-initiated subscriptions, Group Policy, secure transport, health monitoring and capacity planning without third-party agents.">
+<meta name="author" content="Mohammad Hossein Asgari Somarin"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://mowhmmdh.github.io/en-blog/windows-event-forwarding-agentless-enterprise-logging.html">
+<link rel="alternate" hreflang="fa-IR" href="https://mowhmmdh.github.io/blog/windows-event-forwarding-agentless-enterprise-logging.html"><link rel="alternate" hreflang="en" href="https://mowhmmdh.github.io/en-blog/windows-event-forwarding-agentless-enterprise-logging.html"><link rel="alternate" hreflang="x-default" href="https://mowhmmdh.github.io/en-blog/windows-event-forwarding-agentless-enterprise-logging.html">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:title" content="Windows Event Forwarding Without Third-Party Agents: A Practical WEF/WEC Guide"><meta property="og:description" content="Design and troubleshoot Windows Event Forwarding with source-initiated subscriptions, Group Policy and Windows Event Collector."><meta property="og:url" content="https://mowhmmdh.github.io/en-blog/windows-event-forwarding-agentless-enterprise-logging.html"><meta property="og:image" content="https://mowhmmdh.github.io/images/profile.webp"><meta property="og:image:alt" content="Mohammad Hossein Asgari Somarin, Network &amp; IT Specialist">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Windows Event Forwarding Without Third-Party Agents"><meta name="twitter:description" content="An engineering guide to secure, scalable and observable Windows event collection with WEF/WEC."><meta name="twitter:image" content="https://mowhmmdh.github.io/images/profile.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Windows Event Forwarding Without Third-Party Agents: A Practical WEF/WEC Guide","description":"A practical guide to Windows Event Forwarding and Windows Event Collector: source-initiated subscriptions, Group Policy, secure transport, health monitoring and capacity planning without third-party agents.","datePublished":"2026-12-26","dateModified":"2026-12-26","inLanguage":"en","author":{"@type":"Person","name":"Mohammad Hossein Asgari Somarin","url":"https://mowhmmdh.github.io/","image":"https://mowhmmdh.github.io/images/profile.webp"},"image":"https://mowhmmdh.github.io/images/profile.webp","mainEntityOfPage":"https://mowhmmdh.github.io/en-blog/windows-event-forwarding-agentless-enterprise-logging.html","publisher":{"@type":"Person","name":"Mohammad Hossein Asgari Somarin","url":"https://mowhmmdh.github.io/"}}</script>
+<link rel="stylesheet" href="/assets/site-bundle.css"><link rel="stylesheet" href="/assets/site-final-quality-2026.css">
+<style>.article-wrap{max-width:920px;margin:36px auto;padding:24px;line-height:1.9}.article-wrap h2{margin-top:2rem}.lead,.byline{color:#a8b3c0}.article-wrap pre{direction:ltr;text-align:left;overflow:auto;padding:16px;border-radius:12px;background:#101827}.article-wrap code{overflow-wrap:anywhere}.sources li{margin:.65rem 0}.author-line{display:flex;align-items:center;gap:14px;margin:20px 0}.author-line img{width:68px;height:85px;object-fit:cover;border-radius:12px}</style>
+</head>
+<body><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="auto-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/en.html">Home</a></li><li><a href="/en-blog.html">Technical Blog</a></li><li aria-current="page">Windows Event Forwarding</li></ol></nav>
+<main id="main-content" class="article-wrap site-wrap section">
+<a href="/en-blog.html">← Back to technical articles</a>
+<p class="eyebrow">WINDOWS SERVER / EVENT LOGGING / SECURITY OPERATIONS</p>
+<h1>Windows Event Forwarding Without Third-Party Agents: A Practical WEF/WEC Guide</h1>
+<p class="lead">Centralising Windows security and operational events does not always require installing a separate third-party agent on every endpoint. Windows Event Forwarding (WEF) and Windows Event Collector (WEC) are built-in Windows capabilities that can move selected events to one or more collectors. They still require deliberate policy, access, transport and health configuration.</p>
+<div class="author-line"><img src="/images/profile.webp" width="580" height="725" alt="Portrait of Mohammad Hossein Asgari Somarin"><div><strong>Mohammad Hossein Asgari Somarin</strong><br><span>Network &amp; IT Specialist</span><br><time datetime="2026-12-26">December 26, 2026</time></div></div>
+
+<h2>What WEF actually does</h2>
+<p>In a WEF design, source computers forward selected events from their Windows Event Logs to a Windows Event Collector. WEC stores the received events in a destination log, commonly ForwardedEvents. This is a collection and transport layer; it is not a SIEM, correlation engine, long-term archive or incident-response platform. A collector can act as the controlled hand-off point to a downstream SIEM or log analytics service.</p>
+<p>“Agentless” needs a precise definition here. WEF does not require a separate third-party agent, but it does use Windows' built-in event forwarding components. Endpoints still need policy and connectivity configuration, and the collector needs carefully scoped permissions. It is therefore software-light, not configuration-free.</p>
+
+<h2>Recommended topology: source-initiated subscriptions</h2>
+<p>For many domain-joined environments, a source-initiated subscription is a practical starting point. The subscription is defined on the collector, while Group Policy tells eligible endpoints where the Subscription Manager is. You do not have to maintain a manually enumerated list of every source computer in each subscription. Microsoft documents this model for environments where the source population is large or changes over time.</p>
+<pre><code>Windows endpoints
+   |  Built-in Event Forwarding client
+   |  Group Policy / Subscription Manager
+   v
+Windows Event Collector (WEC)
+   |  ForwardedEvents log
+   v
+SIEM / Log analytics / Secure archive</code></pre>
+<p>Collector-initiated subscriptions are also available and can fit a small, known set of sources. The two subscription models should not be mixed within one subscription. Choose according to topology, authentication, source count and operational requirements.</p>
+
+<h2>Implementation sequence</h2>
+<ol>
+<li><strong>Prepare the collector.</strong> Use a managed Windows Server for WEC. Keep its role focused, restrict administrative access, and plan disk capacity and log retention before onboarding endpoints.</li>
+<li><strong>Configure event collection.</strong> From an elevated command prompt on the collector, run <code>wecutil qc</code> to configure Windows Event Collector. Verify the service and destination log.</li>
+<li><strong>Create the subscription.</strong> In Event Viewer, open Subscriptions and create a Source computer initiated subscription. Select only the channels and events that serve a defined operational purpose.</li>
+<li><strong>Configure Group Policy.</strong> Under Computer Configuration → Administrative Templates → Windows Components → Event Forwarding, enable Configure target Subscription Manager and enter the collector address using the authentication and transport model selected for the environment.</li>
+<li><strong>Secure the path.</strong> Permit only required endpoint-to-collector traffic through firewalls. Use an authentication method appropriate to the domain design. For workgroup or certificate-based scenarios, configure HTTPS and CA trust in line with Microsoft's documentation. Do not enable Basic Authentication without appropriate protection.</li>
+<li><strong>Pilot before broad rollout.</strong> Start with a small test group, then expand the GPO scope gradually. Seeing an event in ForwardedEvents is not the whole test: compare source time, arrival time and subscription runtime status.</li>
+</ol>
+
+<h2>Choose events deliberately</h2>
+<p>Start with a low-volume baseline. Depending on the use case, useful sources may include selected Security events for successful and failed logons, sensitive account or group changes, administrative activity, critical service events, Windows Defender events and specific operational channels. PowerShell Script Block Logging events are available only when the relevant audit policy is enabled. Tools such as Sysmon are separate products that require installation; they are not part of built-in WEF.</p>
+<p>Define the question before writing the query: which event helps detect suspicious behaviour, a sensitive change or a service failure? Filter by channel, provider, event ID and severity. Forwarding everything from day one increases storage and noise while making useful signals harder to find.</p>
+
+<h2>Monitor the forwarding path itself</h2>
+<ul>
+<li>On sources, review <code>Microsoft-Windows-Eventlog-ForwardingPlugin/Operational</code> for subscription success and failure events.</li>
+<li>On the collector, monitor each subscription's Runtime Status and the growth of ForwardedEvents.</li>
+<li>Track the last received event per source and compare it with the event's source timestamp. Missing data should create its own alert.</li>
+<li>Generate a controlled test event and follow it from source to collector to downstream analytics. Do not confuse alert creation with successful delivery.</li>
+<li>Watch disk space, write throughput, event volume, connection counts and any growing backlog.</li>
+</ul>
+<p>Microsoft's WEF performance guidance notes that collector resource use depends on the number of clients, subscriptions, connection frequency and storage performance. There is no universal collector size that fits every event profile. Measure the actual event rate in a pilot and split workloads across collectors when the evidence supports it.</p>
+
+<h2>Pre-production checklist</h2>
+<ul>
+<li>Are all endpoints in the intended GPO scope actually connected to the Subscription Manager?</li>
+<li>Are the required events being generated by the correct audit policies?</li>
+<li>Are events arriving within the required latency, without unexplained gaps?</li>
+<li>Are access to the collector, forwarded logs and subscription settings restricted and audited?</li>
+<li>Do independent alerts exist for forwarding failure, disk exhaustion and stopped subscriptions?</li>
+<li>Are retention, confidentiality and access rules defined for the collected data?</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>WEF/WEC is a built-in, relatively lightweight way to centralise selected Windows events without deploying a third-party endpoint agent. Its value depends on disciplined event selection, subscription design, secure transport, collector capacity and monitoring the health of the forwarding pipeline itself. A collector that silently stops receiving data does not create visibility simply because it is installed.</p>
+
+<h2>Official references</h2>
+<ul class="sources">
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector" rel="noopener">Microsoft Learn — Windows Event Collector</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/wec/setting-up-a-source-initiated-subscription" rel="noopener">Microsoft Learn — Setting up a Source-Initiated Subscription</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/use-windows-event-forwarding-to-assist-in-intrusion-detection" rel="noopener">Microsoft Learn — Use Windows Event Forwarding to help with intrusion detection</a></li>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/admin-development/configure-eventlog-forwarding-performance" rel="noopener">Microsoft Learn — Best practice of configuring EventLog forwarding performance</a></li>
+</ul>
+<p><strong>Editorial note:</strong> This is a general technical guide based on official documentation. It does not claim a field test or deployment at a named customer environment.</p>
+</main>
+<footer class="legal-footer-2026"><a href="/en-privacy.html">Privacy</a> · <a href="/en-terms.html">Terms</a> · <a href="/en-disclosure.html">Disclosure</a> · <a href="mailto:mohammedhasgari@gmail.com">Contact</a></footer>
+</body></html>
