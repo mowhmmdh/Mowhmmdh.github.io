@@ -12,7 +12,7 @@
     const enhance = () => {
     const path = location.pathname.replace(/\/+$/, '') || '/';
     const hasRelated = !!document.querySelector('.q-discovery, .auto-related, .related-articles, .site-auto-related');
-    const hasConversion = !!document.querySelector('.q-conversion, .conversion-cta, .seo-conversion-cta, .service-cta');
+    const hasConversion = !!document.querySelector('.q-conversion, .conversion-cta, .seo-conversion-cta, .service-cta, .vt-conversion-cta');
     // These pages already contain complete static pathways; avoid duplicate DOM work.
     if (path === '/' || path === '/en.html' || path === '/blog' || path === '/en-blog.html' || path === '/authority.html' || path === '/en-authority.html' || (hasRelated && hasConversion)) return;
     const fa = !/^\/en(?:-|\/|$)/i.test(path);
@@ -72,7 +72,7 @@
     }
 
     /* Conversion layer: turn informational traffic into a clear service next step. */
-    if (!document.querySelector('.q-conversion, .conversion-cta, .seo-conversion-cta, .service-cta')) {
+    if (!document.querySelector('.q-conversion, .conversion-cta, .seo-conversion-cta, .service-cta, .vt-conversion-cta')) {
       const conversion = document.createElement('section');
       conversion.className = 'q-conversion';
       conversion.setAttribute('aria-label', fa ? 'درخواست خدمات' : 'Service request');
@@ -87,7 +87,7 @@
       }
     }
 
-    if (!document.querySelector('.q-mobile-cta') && path !== '/vintech/request.html' && path !== '/en-vintech/request.html') {
+    if (!document.querySelector('.q-mobile-cta') && !hasConversion && path !== '/vintech/request.html' && path !== '/en-vintech/request.html') {
       const mobileCta = document.createElement('a');
       mobileCta.className = 'q-mobile-cta';
       mobileCta.href = fa ? '/vintech/request.html' : '/en-vintech/request.html';
