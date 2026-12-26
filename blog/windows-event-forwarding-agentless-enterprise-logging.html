@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جمع‌آوری متمرکز لاگ ویندوز بدون Agent ثالث؛ راهنمای WEF و WEC | محمدحسین عسگری ثمرین</title>
+<meta name="description" content="راهنمای عملی Windows Event Forwarding و Windows Event Collector برای انتقال امن و قابل پایش رویدادهای ویندوز به مرکز جمع‌آوری، بدون نصب Agent ثالث.">
+<meta name="author" content="Mohammad Hossein Asgari Somarin"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://mowhmmdh.github.io/blog/windows-event-forwarding-agentless-enterprise-logging.html">
+<link rel="alternate" hreflang="fa-IR" href="https://mowhmmdh.github.io/blog/windows-event-forwarding-agentless-enterprise-logging.html"><link rel="alternate" hreflang="en" href="https://mowhmmdh.github.io/en-blog/windows-event-forwarding-agentless-enterprise-logging.html"><link rel="alternate" hreflang="x-default" href="https://mowhmmdh.github.io/en-blog/windows-event-forwarding-agentless-enterprise-logging.html">
+<meta property="og:type" content="article"><meta property="og:locale" content="fa_IR"><meta property="og:title" content="جمع‌آوری متمرکز لاگ ویندوز بدون Agent ثالث؛ راهنمای WEF و WEC"><meta property="og:description" content="طراحی و عیب‌یابی Windows Event Forwarding با Subscriptionهای Source-Initiated، Group Policy و Windows Event Collector."><meta property="og:url" content="https://mowhmmdh.github.io/blog/windows-event-forwarding-agentless-enterprise-logging.html"><meta property="og:image" content="https://mowhmmdh.github.io/images/profile.webp"><meta property="og:image:alt" content="محمدحسین عسگری ثمرین، متخصص شبکه و زیرساخت IT">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="جمع‌آوری متمرکز لاگ ویندوز بدون Agent ثالث"><meta name="twitter:description" content="راهنمای مهندسی WEF/WEC برای جمع‌آوری امن، مقیاس‌پذیر و قابل پایش رویدادهای ویندوز."><meta name="twitter:image" content="https://mowhmmdh.github.io/images/profile.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"جمع‌آوری متمرکز لاگ ویندوز بدون Agent ثالث؛ راهنمای WEF و WEC","description":"راهنمای عملی Windows Event Forwarding و Windows Event Collector برای انتقال امن و قابل پایش رویدادهای ویندوز به مرکز جمع‌آوری، بدون نصب Agent ثالث.","datePublished":"2026-12-26","dateModified":"2026-12-26","inLanguage":"fa-IR","author":{"@type":"Person","name":"Mohammad Hossein Asgari Somarin","url":"https://mowhmmdh.github.io/","image":"https://mowhmmdh.github.io/images/profile.webp"},"image":"https://mowhmmdh.github.io/images/profile.webp","mainEntityOfPage":"https://mowhmmdh.github.io/blog/windows-event-forwarding-agentless-enterprise-logging.html","publisher":{"@type":"Person","name":"Mohammad Hossein Asgari Somarin","url":"https://mowhmmdh.github.io/"}}</script>
+<link rel="stylesheet" href="/assets/site-bundle.css"><link rel="stylesheet" href="/assets/site-final-quality-2026.css">
+<style>.article-wrap{max-width:920px;margin:36px auto;padding:24px;line-height:2}.article-wrap h2{margin-top:2rem}.lead,.byline{color:#a8b3c0}.article-wrap pre{direction:ltr;text-align:left;overflow:auto;padding:16px;border-radius:12px;background:#101827}.article-wrap code{overflow-wrap:anywhere}.sources li{margin:.65rem 0}.author-line{display:flex;align-items:center;gap:14px;margin:20px 0}.author-line img{width:68px;height:85px;object-fit:cover;border-radius:12px}</style>
+</head>
+<body><a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+<nav class="auto-breadcrumb" aria-label="مسیر صفحه"><ol><li><a href="/">خانه</a></li><li><a href="/blog/">مقالات فنی</a></li><li aria-current="page">جمع‌آوری متمرکز لاگ ویندوز با WEF/WEC</li></ol></nav>
+<main id="main-content" class="article-wrap site-wrap section">
+<a href="/blog/">← بازگشت به مقالات فنی</a>
+<p class="eyebrow">WINDOWS SERVER / EVENT LOGGING / SECURITY OPERATIONS</p>
+<h1>جمع‌آوری متمرکز لاگ ویندوز بدون Agent ثالث؛ طراحی عملی WEF و WEC</h1>
+<p class="lead">برای ساخت دید متمرکز از رخدادهای Windows، همیشه لازم نیست روی همه سیستم‌ها یک Agent جداگانه نصب شود. Windows Event Forwarding (WEF) و Windows Event Collector (WEC) قابلیت‌های داخلی ویندوز هستند که می‌توانند رویدادهای انتخاب‌شده را به یک یا چند Collector منتقل کنند؛ البته فعال‌سازی، سیاست‌گذاری، کنترل دسترسی و پایش سلامت آن‌ها همچنان ضروری است.</p>
+<div class="author-line"><img src="/images/profile.webp" width="580" height="725" alt="پرتره محمدحسین عسگری ثمرین"><div><strong>محمدحسین عسگری ثمرین</strong><br><span>Mohammad Hossein Asgari Somarin · Network &amp; IT Specialist</span><br><time datetime="2026-12-26">۲۶ دسامبر ۲۰۲۶</time></div></div>
+
+<h2>WEF دقیقاً چه کاری انجام می‌دهد؟</h2>
+<p>در معماری WEF، سیستم‌های مبدأ رویدادهای منتخب را از Event Log خود به Windows Event Collector می‌فرستند. WEC رویدادها را در لاگ مقصد، معمولاً ForwardedEvents، نگه می‌دارد. این لایه نقش جمع‌آوری و انتقال دارد؛ خودش جایگزین SIEM، تحلیل هم‌بستگی، نگهداری بلندمدت یا پاسخ‌گویی به رخداد نیست. Collector می‌تواند نقطه واسطی باشد که داده از آن به سامانه تحلیل یا SIEM سازمان تحویل داده می‌شود.</p>
+<p>نکته مهم درباره عبارت «بدون Agent» این است که WEF به نصب Agent ثالث نیاز ندارد، اما از مؤلفه داخلی Event Log Forwarding ویندوز استفاده می‌کند. باید سرویس‌ها، Group Policy، مجوزهای Event Log و مسیر ارتباطی درست پیکربندی شوند. بنابراین این روش «بدون نصب نرم‌افزار جانبی» است، نه «بدون هیچ تغییری روی Endpoint».</p>
+
+<h2>معماری پیشنهادی: Source-Initiated</h2>
+<p>برای محیط‌های Domain-Joined، معمولاً Subscription از نوع Source-Initiated انتخاب مناسبی است: روی Collector اشتراک تعریف می‌شود و کلاینت‌ها از طریق Group Policy آدرس Subscription Manager را دریافت می‌کنند. در نتیجه لازم نیست فهرست تک‌تک کلاینت‌ها را دستی در هر Subscription وارد کنید. مستندات Microsoft این مدل را برای زمانی توضیح می‌دهد که تعداد منابع زیاد است یا فهرست آن‌ها ثابت نیست.</p>
+<pre><code>Windows endpoints
+   |  Built-in Event Forwarding client
+   |  Group Policy / Subscription Manager
+   v
+Windows Event Collector (WEC)
+   |  ForwardedEvents log
+   v
+SIEM / Log analytics / Secure archive</code></pre>
+<p>Collector-Initiated هم وجود دارد و برای سناریوهایی که فهرست منابع مشخص و محدود است کاربرد دارد؛ اما این دو مدل را نباید با هم در یک Subscription ترکیب کرد. انتخاب نهایی به توپولوژی، احراز هویت، تعداد منابع و نیاز عملیاتی بستگی دارد.</p>
+
+<h2>پیاده‌سازی مرحله‌ای</h2>
+<ol>
+<li><strong>Collector را آماده کنید:</strong> یک Windows Server مدیریت‌شده برای WEC در نظر بگیرید. نقش آن را از سرویس‌های غیرضروری جدا کنید، دسترسی مدیریتی را محدود سازید و ظرفیت دیسک و نگهداری لاگ را از ابتدا طراحی کنید.</li>
+<li><strong>سرویس جمع‌آوری را پیکربندی کنید:</strong> در پنجره مدیریتی با دسترسی Administrator، دستور <code>wecutil qc</code> را اجرا کنید تا Windows Event Collector برای دریافت Subscription آماده شود. وضعیت سرویس و لاگ مقصد را بررسی کنید.</li>
+<li><strong>Subscription را بسازید:</strong> در Event Viewer به بخش Subscriptions بروید و یک Source computer initiated subscription بسازید. فقط Channelها و رویدادهایی را انتخاب کنید که هدف عملیاتی مشخص دارند.</li>
+<li><strong>Group Policy را تنظیم کنید:</strong> در مسیر Computer Configuration → Administrative Templates → Windows Components → Event Forwarding، سیاست Configure target Subscription Manager را فعال و نشانی Collector را مطابق مدل احراز هویت و پروتکل انتخابی وارد کنید.</li>
+<li><strong>ارتباط را محدود و امن کنید:</strong> فقط مسیرهای لازم میان Endpointها و Collector را در Firewall مجاز کنید. در Domain از روش احراز هویت مناسب محیط استفاده کنید؛ برای سناریوهای خارج از Domain یا مبتنی بر گواهی، تنظیم HTTPS و اعتماد CA را مطابق مستندات Microsoft انجام دهید. Basic Authentication را بدون حفاظت مناسب فعال نکنید.</li>
+<li><strong>آزمایش محدود انجام دهید:</strong> ابتدا چند سیستم آزمایشی را عضو کنید، سپس به‌تدریج دامنه GPO را افزایش دهید. وجود رویداد در ForwardedEvents به‌تنهایی کافی نیست؛ باید زمان تولید، زمان دریافت و وضعیت Subscription نیز مقایسه شود.</li>
+</ol>
+
+<h2>چه رویدادهایی را جمع‌آوری کنیم؟</h2>
+<p>از یک Baseline کم‌حجم و هدفمند شروع کنید. بسته به نیاز، رویدادهای Security مرتبط با ورود موفق و ناموفق، تغییر حساب و گروه‌های حساس، فعالیت‌های مدیریتی، وضعیت سرویس‌های مهم، رخدادهای Windows Defender و کانال‌های عملیاتی منتخب می‌توانند ارزشمند باشند. رویدادهای PowerShell مانند Script Block Logging فقط وقتی قابل استفاده‌اند که سیاست Audit مربوطه فعال شده باشد. ابزارهایی مانند Sysmon نیز جداگانه نصب می‌شوند و جزو WEF داخلی محسوب نمی‌شوند.</p>
+<p>برای کاهش نویز، ابتدا پرسش مشخصی تعریف کنید: «کدام رخداد به تشخیص رفتار مشکوک، تغییر حساس یا اختلال سرویس کمک می‌کند؟» سپس Query را بر اساس Channel، Provider، Event ID و سطح اهمیت تنظیم کنید. جمع‌آوری همه‌چیز از روز اول، هم هزینه ذخیره‌سازی را بالا می‌برد و هم نسبت سیگنال به نویز را پایین می‌آورد.</p>
+
+<h2>سلامت مسیر Forwarding را هم مانیتور کنید</h2>
+<ul>
+<li>در کلاینت‌ها، کانال <code>Microsoft-Windows-Eventlog-ForwardingPlugin/Operational</code> را برای خطا و موفقیت Subscription بررسی کنید.</li>
+<li>در Collector، Runtime Status هر Subscription و رشد لاگ ForwardedEvents را پایش کنید.</li>
+<li>برای هر منبع، آخرین زمان دریافت رویداد و فاصله آن با زمان تولید را نگه دارید؛ قطع‌شدن داده باید خودش هشدار ایجاد کند.</li>
+<li>رویداد آزمایشی کنترل‌شده را از مبدأ تا مقصد دنبال کنید تا فقط «ساخته‌شدن Alert» را با «تحویل موفق» اشتباه نگیرید.</li>
+<li>فضای دیسک، نرخ نوشتن، حجم رویداد، تعداد اتصال‌ها و صف‌های عقب‌مانده را زیر نظر بگیرید.</li>
+</ul>
+<p>Microsoft در راهنمای کارایی WEF توضیح می‌دهد که تعداد کلاینت‌ها، تعداد Subscriptionها، فاصله اتصال‌ها و سرعت دیسک روی مصرف منابع Collector اثر می‌گذارند. بنابراین عدد ثابت و جهان‌شمولی برای ظرفیت وجود ندارد؛ بار واقعی و نرخ رویداد محیط خود را در Pilot اندازه‌گیری کنید و در صورت نیاز Collectorها را تفکیک کنید.</p>
+
+<h2>چک‌لیست پیش از بهره‌برداری</h2>
+<ul>
+<li>آیا تمام Endpointهای مشمول GPO واقعاً به Subscription Manager متصل شده‌اند؟</li>
+<li>آیا رویدادهای موردنیاز با Audit Policy مناسب تولید می‌شوند؟</li>
+<li>آیا دریافت رویداد با تأخیر قابل قبول و بدون شکاف زمانی انجام می‌شود؟</li>
+<li>آیا دسترسی به Collector، لاگ‌ها و تنظیمات Subscription محدود و ثبت می‌شود؟</li>
+<li>آیا برای قطع Forwarding، پرشدن دیسک و توقف Subscription هشدار مستقل وجود دارد؟</li>
+<li>آیا Retention، محرمانگی و دسترسی به داده‌های لاگ مطابق سیاست سازمان تعریف شده است؟</li>
+</ul>
+
+<h2>جمع‌بندی</h2>
+<p>WEF/WEC راهکاری داخلی و کم‌هزینه برای ایجاد لایه جمع‌آوری متمرکز رویدادهای ویندوز است و می‌تواند بدون نصب Agent ثالث، نقطه شروع مناسبی برای بهبود دید امنیتی باشد. ارزش واقعی آن اما به انتخاب رویدادهای درست، طراحی Subscription، امنیت ارتباط، ظرفیت Collector و پایش سلامت خود مسیر وابسته است. اگر دریافت داده متوقف شود و کسی متوجه نشود، داشتن Collector به‌تنهایی امنیت یا مشاهده‌پذیری ایجاد نمی‌کند.</p>
+
+<h2>منابع رسمی</h2>
+<ul class="sources">
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector" rel="noopener">Microsoft Learn — Windows Event Collector</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/wec/setting-up-a-source-initiated-subscription" rel="noopener">Microsoft Learn — Setting up a Source-Initiated Subscription</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/use-windows-event-forwarding-to-assist-in-intrusion-detection" rel="noopener">Microsoft Learn — Use Windows Event Forwarding to help with intrusion detection</a></li>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/admin-development/configure-eventlog-forwarding-performance" rel="noopener">Microsoft Learn — Best practice of configuring EventLog forwarding performance</a></li>
+</ul>
+<p><strong>یادداشت تحریریه:</strong> این مقاله یک راهنمای فنی عمومی بر پایه مستندات رسمی است؛ ادعای اجرای آزمایش یا استقرار در زیرساخت مشتری مشخصی مطرح نمی‌کند.</p>
+</main>
+<footer class="legal-footer-2026"><a href="/privacy.html">حریم خصوصی</a> · <a href="/terms.html">شرایط استفاده</a> · <a href="/disclosure.html">افشا و همکاری</a> · <a href="mailto:mohammedhasgari@gmail.com">تماس</a></footer>
+</body></html>
