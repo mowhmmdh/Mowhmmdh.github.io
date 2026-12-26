@@ -35,5 +35,6 @@ const init=()=>{
   const footer=document.querySelector('footer');
   if(footer&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>wrap.classList.toggle('is-footer-visible',entries.some(x=>x.isIntersecting)),{threshold:.08});io.observe(footer)}
 };
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+const schedule=()=>{const run=()=>window.setTimeout(()=>{if('requestIdleCallback'in window)window.requestIdleCallback(init,{timeout:1500});else init()},2500);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()};
+schedule();
 })();
