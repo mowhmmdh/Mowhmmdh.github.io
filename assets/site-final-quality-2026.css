@@ -353,3 +353,30 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
     contain-intrinsic-size: auto 220px;
   }
 }
+
+
+/* WCAG fixes for CTA contrast and related-link target size. */
+main#main-content > article.wrap > div.cta > a {
+  color: #071019 !important;
+}
+section.related-articles > ul > li > a,
+main#main-content > section.auto-related > div.auto-related-grid > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 6px;
+  line-height: 1.4;
+}
+@supports (content-visibility: auto) {
+  main#main-content.wrap > section:nth-of-type(n+2) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 320px;
+  }
+}
+
+
+/* High-contrast reading palette for the light Nginx troubleshooting article. */
+#nginx-ssl-guide { color: #1f2937 !important; }
+#nginx-ssl-guide h2 { color: #111827 !important; }
+#nginx-ssl-guide p, #nginx-ssl-guide li { color: #334155 !important; }
+#nginx-ssl-guide p.note { color: #5b4b2a !important; }
