@@ -5,7 +5,7 @@
     <link>https://mowhmmdh.github.io/</link>
     <description>مقالات و یادداشت‌های فنی درباره شبکه، زیرساخت، امنیت و عملیات IT.</description>
     <language>fa-IR</language>
-    <lastBuildDate>Sun, 11 Oct 2026 17:00:00 +0330</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 08:58:00 GMT</lastBuildDate>
     <item><title>عیب‌یابی خطای SSL پشت CDN و Reverse Proxy؛ چک‌لیست عملی Nginx</title><link>https://mowhmmdh.github.io/blog/nginx-ssl-cdn-reverse-proxy-troubleshooting.html</link><guid isPermaLink="true">https://mowhmmdh.github.io/blog/nginx-ssl-cdn-reverse-proxy-troubleshooting.html</guid><description>راهنمای مرحله‌به‌مرحله بررسی DNS، گواهی، SNI، Nginx و اتصال TLS بین CDN و Origin.</description></item>
     <item><title>مطالعه Playbook ↗</title><link>https://mowhmmdh.github.io/blog/network-security-engineering-playbook.html</link><guid isPermaLink="true">https://mowhmmdh.github.io/blog/network-security-engineering-playbook.html</guid></item>
     <item><title>DHCP Snooping و Dynamic ARP Inspection؛ دو لایه مهم برای دفاع از شبکه سوئیچینگ</title><link>https://mowhmmdh.github.io/blog/dhcp-snooping-dai-network-security.html</link><guid isPermaLink="true">https://mowhmmdh.github.io/blog/dhcp-snooping-dai-network-security.html</guid></item>
