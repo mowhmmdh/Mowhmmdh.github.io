@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificate Visibility Is an Infrastructure Security Practice | Mohammad Hossein Asgari Somarin</title>
+<meta name="description" content="A practical, vendor-neutral framework for discovering TLS certificates, assigning ownership, monitoring expiry and trust, and testing renewal workflows.">
+<meta name="author" content="Mohammad Hossein Asgari Somarin"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://mowhmmdh.github.io/en-blog/certificate-visibility-infrastructure-security.html">
+<link rel="alternate" hreflang="en" href="https://mowhmmdh.github.io/en-blog/certificate-visibility-infrastructure-security.html"><link rel="alternate" hreflang="fa-IR" href="https://mowhmmdh.github.io/blog/certificate-visibility-infrastructure-security.html"><link rel="alternate" hreflang="x-default" href="https://mowhmmdh.github.io/en-blog/certificate-visibility-infrastructure-security.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Certificate Visibility Is an Infrastructure Security Practice"><meta property="og:description" content="A practical framework for certificate discovery, ownership, monitoring and reliable renewal."><meta property="og:url" content="https://mowhmmdh.github.io/en-blog/certificate-visibility-infrastructure-security.html"><meta property="og:image" content="https://mowhmmdh.github.io/images/profile.webp"><meta property="og:image:alt" content="Mohammad Hossein Asgari Somarin — Network & IT Specialist">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Certificate Visibility Is an Infrastructure Security Practice"><meta name="twitter:description" content="A practical framework for certificate discovery, ownership, monitoring and reliable renewal."><meta name="twitter:image" content="https://mowhmmdh.github.io/images/profile.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Certificate Visibility Is an Infrastructure Security Practice — Not Just a Renewal Reminder","datePublished":"2026-12-26","dateModified":"2026-12-26","inLanguage":"en","author":{"@type":"Person","name":"Mohammad Hossein Asgari Somarin","url":"https://mowhmmdh.github.io/"},"url":"https://mowhmmdh.github.io/en-blog/certificate-visibility-infrastructure-security.html","image":"https://mowhmmdh.github.io/images/profile.webp","mainEntityOfPage":"https://mowhmmdh.github.io/en-blog/certificate-visibility-infrastructure-security.html"}</script>
+<link rel="stylesheet" href="/assets/site-bundle.css"><link rel="stylesheet" href="/assets/site-final-quality-2026.css">
+<style>.article-wrap{max-width:900px;margin:36px auto;padding:24px;line-height:1.85}.article-wrap h2{margin-top:2rem}.lead,.byline{color:#a8b3c0}.article-wrap pre{overflow:auto;padding:16px;border-radius:12px;background:#101827}.article-wrap code{overflow-wrap:anywhere}.sources li{margin:.65rem 0}</style>
+</head>
+<body><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="auto-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/en.html">Home</a></li><li><a href="/en-blog.html">Technical Blog</a></li><li aria-current="page">Certificate Visibility</li></ol></nav>
+<main id="main-content" class="article-wrap site-wrap section">
+<a href="/en-blog.html">← Back to technical blog</a>
+<p class="eyebrow">TLS / PKI / INFRASTRUCTURE SECURITY</p>
+<h1>Certificate Visibility Is an Infrastructure Security Practice — Not Just a Renewal Reminder</h1>
+<p class="lead">A certificate outage is rarely just a calendar problem. It can expose gaps in asset discovery, ownership, deployment control, trust management and operational testing. The first step is not another reminder email: it is knowing which certificates exist, where they are used and who is accountable for them.</p>
+<p class="byline">By <strong>Mohammad Hossein Asgari Somarin</strong> · Network &amp; IT Specialist · December 26, 2026</p>
+
+<h2>Why certificate management becomes an infrastructure problem</h2>
+<p>TLS certificates are machine identities. They help clients authenticate services and establish protected connections. When a certificate expires, has the wrong name, is issued by an untrusted authority, or is deployed with an incomplete chain, the result may be a failed application connection, an unavailable API, a broken management interface or an interruption between internal services.</p>
+<p>The operational risk is broader than public websites. Certificates may be present on reverse proxies, load balancers, VPN gateways, mail systems, hypervisors, storage appliances, internal APIs, containers, development platforms and backup systems. A team that monitors only the public web edge can still miss certificates that matter to business operations.</p>
+<p>NIST's TLS Server Certificate Management guidance identifies a maintained inventory, clear ownership, continuous monitoring and managed certificate operations as core practices. That is a useful starting point for organizations of different sizes, even when the implementation is deliberately lightweight.</p>
+
+<h2>1. Build an inventory before automating reminders</h2>
+<p>A renewal reminder is only useful when the organization knows what must be renewed. Begin with an inventory that combines at least three discovery paths:</p>
+<ul>
+<li><strong>Known service endpoints:</strong> review DNS names, public-facing services, load balancers, reverse proxies, VPN portals and other approved TLS endpoints.</li>
+<li><strong>Platform and configuration records:</strong> inspect certificate stores and service configurations on servers, appliances, orchestration platforms and internal certificate authorities.</li>
+<li><strong>Owner and application records:</strong> reconcile findings with the CMDB, service catalog, deployment repositories or a simple controlled register.</li>
+</ul>
+<p>Network discovery alone is not enough. It can miss certificates on systems that are offline, not listening on a standard port, or used only for internal workloads. File-system and platform-level discovery alone can also miss undocumented endpoints. Reconcile the different sources instead of treating any one scan as complete.</p>
+<p>For each certificate, record the subject and Subject Alternative Names (SANs), issuer, serial number or fingerprint, validity dates, key and signature algorithms, certificate chain, deployment locations, service/application, environment, accountable owner, renewal method and last validation date. Include certificates on standby and disaster-recovery systems where relevant.</p>
+
+<h2>2. Make ownership explicit</h2>
+<p>“IT owns the certificate” is not an actionable assignment. Separate the responsibilities:</p>
+<ul>
+<li><strong>Service owner:</strong> confirms business criticality, acceptable maintenance windows and application dependencies.</li>
+<li><strong>Certificate operator:</strong> requests, installs, renews or revokes the certificate and records the change.</li>
+<li><strong>Platform owner:</strong> validates that the certificate is correctly deployed on every relevant node, proxy or appliance.</li>
+<li><strong>Security or PKI function:</strong> defines approved issuers, cryptographic policy, private-key handling and exception processes.</li>
+</ul>
+<p>One person may hold more than one role in a small environment. The important point is that each certificate has a named accountable owner and a tested route for escalation when that person is unavailable.</p>
+
+<h2>3. Monitor more than the expiration date</h2>
+<p>Expiry monitoring is necessary, but it is not sufficient. A useful monitoring record should also flag:</p>
+<ul>
+<li>unexpected issuer, subject or SAN changes;</li>
+<li>weak or disallowed algorithms and key sizes under the organization's policy;</li>
+<li>missing, incorrect or untrusted intermediate certificates;</li>
+<li>certificates that are present on an endpoint but absent from the approved inventory, and expected certificates that have disappeared;</li>
+<li>unexpected certificates issued for organizational domains, where Certificate Transparency monitoring is applicable;</li>
+<li>failed renewal, installation or validation jobs.</li>
+</ul>
+<p>Alert thresholds should reflect certificate lifetime, business criticality and the time needed to obtain approval, deploy and test a replacement. A fixed “30 days for everything” rule may be too late for a complex change and unnecessarily noisy for a fully automated short-lived workload. Use staged notifications, named owners and escalation deadlines.</p>
+
+<h2>4. Treat renewal as a deployment, not a date</h2>
+<p>A certificate is not renewed operationally when a new file has merely been issued. A complete workflow should cover request approval, key generation or reuse according to policy, issuance, secure delivery, installation on every required node, chain validation, application-level testing, inventory update and retirement or revocation of the superseded certificate when appropriate.</p>
+<p>For load-balanced or clustered services, verify every member rather than testing only the virtual IP. For reverse proxies and ingress controllers, check the certificate actually presented to clients, not just the file stored on disk. For internal services, test from a representative client that uses the intended trust store.</p>
+<p>Automation can reduce repetitive work, but it does not remove the need for ownership, change control, secret protection and post-deployment verification. Keep private keys out of source control and general-purpose ticket attachments. Restrict access, log sensitive operations and use a managed secret store or hardware-backed protection where the risk justifies it.</p>
+
+<h2>5. Add a simple technical validation step</h2>
+<p>For an endpoint you are authorized to test, OpenSSL can help inspect the certificate presented during a TLS handshake:</p>
+<pre><code>openssl s_client -connect service.example.com:443 -servername service.example.com -showcerts</code></pre>
+<p>If a certificate has been saved to a PEM file, inspect its key identity and validity fields:</p>
+<pre><code>openssl x509 -in server.pem -noout -subject -issuer -dates -ext subjectAltName</code></pre>
+<p>A basic expiry check for the next 30 days can be performed with:</p>
+<pre><code>openssl x509 -in server.pem -noout -checkend 2592000</code></pre>
+<p>These commands are diagnostic examples, not a full PKI assessment. They do not prove that the application uses the inspected file, that every cluster node is updated, or that clients trust the complete chain. Pair certificate inspection with an application-level request and a check of the actual endpoint from the relevant network zone.</p>
+
+<h2>6. Measure whether the process works</h2>
+<p>Useful operational measures include inventory coverage (known certificate locations compared with discovered locations), percentage of certificates with a named owner, certificates inside the warning window, renewal jobs that fail, time from issuance to verified deployment, and the number of unplanned service interruptions caused by certificate problems.</p>
+<p>Do not optimize only for “zero expired certificates.” That metric can hide missing inventory. A better question is: can the team demonstrate that all critical certificate-bearing services are known, assigned, monitored and tested?</p>
+
+<h2>A practical 30-day starting plan</h2>
+<ol>
+<li><strong>Week 1:</strong> define scope, service criticality, certificate owners and approved issuers; collect existing records.</li>
+<li><strong>Week 2:</strong> discover certificates across approved endpoints and platforms; reconcile duplicates and unknown entries.</li>
+<li><strong>Week 3:</strong> introduce staged expiry and policy alerts, assign escalation paths, and document the renewal runbook.</li>
+<li><strong>Week 4:</strong> test one renewal end to end in a controlled service, verify all deployment points, and record lessons before expanding.</li>
+</ol>
+<p>This is a starting sequence, not a universal compliance timetable. High-risk or regulated environments may need a formal PKI program, stronger controls and a different rollout plan.</p>
+
+<h2>Conclusion</h2>
+<p>Certificate visibility is a form of infrastructure visibility. A reliable program connects discovery to ownership, monitoring to escalation, and renewal to verified service operation. The goal is not simply to avoid an expiration date; it is to know which machine identities the organization depends on and to be able to change them safely when required.</p>
+<p>For a related perspective on validating monitoring itself, read <a href="/en-blog/network-observability-silent-failures.html">A Quiet Network Isn't Necessarily a Healthy Network</a>.</p>
+
+<h2>References</h2>
+<ol class="sources">
+<li><a href="https://www.nist.gov/publications/securing-web-transactions-tls-server-certificate-management">NIST, Securing Web Transactions: TLS Server Certificate Management (SP 1800-16), 2020.</a></li>
+<li><a href="https://www.nccoe.nist.gov/publication/1800-16/VolB/index.html">NIST NCCoE, SP 1800-16 Volume B — Recommended TLS certificate management practices.</a></li>
+<li><a href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/">CA/Browser Forum, TLS Baseline Requirements.</a> Consult the current version and applicable browser/root-program requirements when defining policy.</li>
+</ol>
+<p><strong>Author:</strong> Mohammad Hossein Asgari Somarin — Network &amp; IT Specialist. This article is general technical guidance, not a substitute for an organization-specific PKI policy or security review.</p>
+<p><a href="/en-blog.html">← More technical articles</a> · <a href="https://mowhmmdh.github.io/blog/certificate-visibility-infrastructure-security.html">نسخه فارسی مقاله</a></p>
+</main></body></html>
