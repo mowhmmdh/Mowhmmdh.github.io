@@ -353,3 +353,22 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
     contain-intrinsic-size: auto 220px;
   }
 }
+
+
+/* WCAG fixes for CTA contrast and related-link target size. */
+main#main-content > article.wrap > div.cta > a {
+  color: #071019 !important;
+}
+section.related-articles > ul > li > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 4px;
+  line-height: 1.4;
+}
+@supports (content-visibility: auto) {
+  main#main-content.wrap > section:nth-of-type(n+2) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 320px;
+  }
+}
