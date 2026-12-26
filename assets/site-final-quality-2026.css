@@ -453,3 +453,15 @@ main#main-content .mh-core {
     contain-intrinsic-size: auto 180px;
   }
 }
+
+
+/* WCAG 2.2 target sizing for technical discovery links. */
+main#main-content > section.auto-discovery > div.discovery-grid > a.discovery-link {
+  display: inline-flex;
+  width: 100%;
+  min-height: 24px;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 4px 8px;
+  line-height: 1.4;
+}
