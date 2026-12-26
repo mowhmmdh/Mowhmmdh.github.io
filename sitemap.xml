@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mowhmmdh.github.io/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/about.html</loc><lastmod>2026-10-12</lastmod></url>
@@ -43,12 +43,12 @@
   <url><loc>https://mowhmmdh.github.io/en-about.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/en-authority.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/en-blog.html</loc><lastmod>2026-10-12</lastmod></url>
-  <url><loc>https://mowhmmdh.github.io/en-blog/active-directory-hardening.html</loc><lastmod>2026-10-12</lastmod></url>
-  <url><loc>https://mowhmmdh.github.io/en-blog/active-directory-security-basics.html</loc><lastmod>2026-10-12</lastmod></url>
+  <url><loc>https://mowhmmdh.github.io/en-blog/active-directory-hardening.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mowhmmdh.github.io/en-blog/active-directory-security-basics.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/en-blog/cctv-ip-camera-network-design.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/en-blog/cctv-troubleshooting-checklist.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/en-blog/dhcp-snooping-dai-network-security.html</loc><lastmod>2026-10-12</lastmod></url>
-  <url><loc>https://mowhmmdh.github.io/en-blog/dns-troubleshooting.html</loc><lastmod>2026-10-12</lastmod></url>
+  <url><loc>https://mowhmmdh.github.io/en-blog/dns-troubleshooting.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/en-blog/fortigate-firewall-policy-design.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/en-blog/gitlab-ci-cd-for-it-infrastructure.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/en-blog/incident-response-network-outage.html</loc><lastmod>2026-10-12</lastmod></url>
@@ -60,7 +60,7 @@
   <url><loc>https://mowhmmdh.github.io/en-blog/network-security-engineering-playbook.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/en-blog/network-segmentation-for-small-business.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/en-blog/network-troubleshooting-checklist.html</loc><lastmod>2026-10-12</lastmod></url>
-  <url><loc>https://mowhmmdh.github.io/en-blog/vlan-segmentation.html</loc><lastmod>2026-10-12</lastmod></url>
+  <url><loc>https://mowhmmdh.github.io/en-blog/vlan-segmentation.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/en-disclosure.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/en-linkedin.html</loc><lastmod>2026-10-11</lastmod></url>
   <url><loc>https://mowhmmdh.github.io/en-media-kit.html</loc><lastmod>2026-10-12</lastmod></url>
