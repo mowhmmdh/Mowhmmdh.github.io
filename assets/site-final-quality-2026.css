@@ -476,3 +476,15 @@ main#main-content > section.auto-discovery > div.discovery-grid > a.discovery-li
     contain-intrinsic-size: auto 180px;
   }
 }
+
+
+/* Visual repair pass — prevent stacked mobile CTAs from covering page content. */
+@supports selector(body:has(.q-conversion)) {
+  body:has(.q-conversion) .q-mobile-cta { display:none !important; }
+}
+@media (max-width:760px) {
+  body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .q-conversion { margin-bottom: clamp(30px, 6vw, 52px); }
+  .q-conversion-actions { flex-wrap:wrap; }
+  .q-conversion-actions a { min-width:min(100%, 180px); }
+}
