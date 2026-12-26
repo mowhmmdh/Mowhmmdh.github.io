@@ -1,0 +1,38 @@
+name: SEO structured-data repair
+
+on:
+  push:
+    branches:
+      - seo/structured-data-performance-repair-2026
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-structured-data-repair
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repair branch
+        uses: actions/checkout@v4
+        with:
+          ref: seo/structured-data-performance-repair-2026
+          fetch-depth: 0
+      - name: Repair structured data, RSS and long-form rendering
+        run: |
+          python3 scripts/structured-data-url-audit.py --fix
+          python3 scripts/structured-data-url-audit.py --check
+      - name: Commit generated repairs to the repair branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add en-blog en-vintech sitemap.xml feed.xml blog/feed.xml en-feed.xml blog/index.html en-blog.html assets/site-final-quality-2026.css
+          if git diff --cached --quiet; then
+            echo "No generated SEO repairs were needed."
+            exit 0
+          fi
+          git commit -m "fix: repair structured data URLs and refresh feeds"
+          git push origin HEAD:seo/structured-data-performance-repair-2026
