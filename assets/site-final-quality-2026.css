@@ -380,3 +380,17 @@ main#main-content > section.auto-related > div.auto-related-grid > a {
 #nginx-ssl-guide h2 { color: #111827 !important; }
 #nginx-ssl-guide p, #nginx-ssl-guide li { color: #334155 !important; }
 #nginx-ssl-guide p.note { color: #5b4b2a !important; }
+
+
+/* Defer non-critical landing-page sections and long discovery grids. */
+@supports (content-visibility: auto) {
+  main#main-content > section.mh-section:nth-of-type(n+2),
+  main#main-content > section.mh-split,
+  main#main-content > section.grid,
+  main#main-content > section.auto-discovery,
+  main#main-content .discovery-grid > .discovery-link:nth-child(n+7),
+  main#main-content > section.grid > article:nth-child(n+5) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 320px;
+  }
+}
