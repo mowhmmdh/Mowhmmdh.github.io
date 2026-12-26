@@ -14,7 +14,7 @@
     const hasRelated = !!document.querySelector('.q-discovery, .auto-related, .related-articles, .site-auto-related');
     const hasConversion = !!document.querySelector('.q-conversion, .conversion-cta, .seo-conversion-cta, .service-cta');
     // These pages already contain complete static pathways; avoid duplicate DOM work.
-    if (path === '/authority.html' || path === '/en-authority.html' || (hasRelated && hasConversion)) return;
+    if (path === '/' || path === '/en.html' || path === '/blog' || path === '/en-blog.html' || path === '/authority.html' || path === '/en-authority.html' || (hasRelated && hasConversion)) return;
     const fa = !/^\/en(?:-|\/|$)/i.test(path);
     const pools = fa ? {
       '/blog': [
