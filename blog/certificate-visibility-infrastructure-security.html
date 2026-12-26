@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدیریت گواهی TLS فقط یادآوری تاریخ انقضا نیست | محمدحسین عسگری ثمرین</title>
+<meta name="description" content="چارچوبی عملی برای کشف گواهی‌های TLS، تعیین مالک، پایش انقضا و اعتماد، و آزمون فرایند تمدید در زیرساخت سازمانی.">
+<meta name="author" content="Mohammad Hossein Asgari Somarin"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://mowhmmdh.github.io/blog/certificate-visibility-infrastructure-security.html">
+<link rel="alternate" hreflang="fa-IR" href="https://mowhmmdh.github.io/blog/certificate-visibility-infrastructure-security.html"><link rel="alternate" hreflang="en" href="https://mowhmmdh.github.io/en-blog/certificate-visibility-infrastructure-security.html"><link rel="alternate" hreflang="x-default" href="https://mowhmmdh.github.io/en-blog/certificate-visibility-infrastructure-security.html">
+<meta property="og:type" content="article"><meta property="og:title" content="مدیریت گواهی TLS فقط یادآوری تاریخ انقضا نیست"><meta property="og:description" content="راهنمای کشف، مالکیت، پایش و تمدید مطمئن گواهی‌های TLS در زیرساخت سازمانی."><meta property="og:url" content="https://mowhmmdh.github.io/blog/certificate-visibility-infrastructure-security.html"><meta property="og:image" content="https://mowhmmdh.github.io/images/profile.webp"><meta property="og:image:alt" content="محمدحسین عسگری ثمرین — Network & IT Specialist">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="مدیریت گواهی TLS فقط یادآوری تاریخ انقضا نیست"><meta name="twitter:description" content="راهنمای کشف، مالکیت، پایش و تمدید مطمئن گواهی‌های TLS در زیرساخت سازمانی."><meta name="twitter:image" content="https://mowhmmdh.github.io/images/profile.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"مدیریت گواهی TLS فقط یادآوری تاریخ انقضا نیست","datePublished":"2026-12-26","dateModified":"2026-12-26","inLanguage":"fa-IR","author":{"@type":"Person","name":"Mohammad Hossein Asgari Somarin","url":"https://mowhmmdh.github.io/"},"url":"https://mowhmmdh.github.io/blog/certificate-visibility-infrastructure-security.html","image":"https://mowhmmdh.github.io/images/profile.webp","mainEntityOfPage":"https://mowhmmdh.github.io/blog/certificate-visibility-infrastructure-security.html"}</script>
+<link rel="stylesheet" href="/assets/site-bundle.css"><link rel="stylesheet" href="/assets/site-final-quality-2026.css">
+<style>.article-wrap{max-width:900px;margin:36px auto;padding:24px;line-height:2}.article-wrap h2{margin-top:2rem}.lead,.byline{color:#a8b3c0}.article-wrap pre{direction:ltr;text-align:left;overflow:auto;padding:16px;border-radius:12px;background:#101827}.article-wrap code{overflow-wrap:anywhere}.sources li{margin:.65rem 0}</style>
+</head>
+<body><a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+<nav class="auto-breadcrumb" aria-label="مسیر صفحه"><ol><li><a href="/">خانه</a></li><li><a href="/blog/">مقالات فنی</a></li><li aria-current="page">مدیریت گواهی TLS</li></ol></nav>
+<main id="main-content" class="article-wrap site-wrap section">
+<a href="/blog/">← بازگشت به مقالات</a>
+<p class="eyebrow">TLS / PKI / INFRASTRUCTURE SECURITY</p>
+<h1>مدیریت گواهی TLS فقط یادآوری تاریخ انقضا نیست</h1>
+<p class="lead">اختلال ناشی از گواهی دیجیتال معمولاً فقط یک مشکل تقویمی نیست. پشت آن ممکن است ضعف در شناسایی دارایی‌ها، تعیین مالک، کنترل استقرار، مدیریت اعتماد و آزمون عملیاتی وجود داشته باشد. نقطه شروع، ارسال یک ایمیل یادآوری دیگر نیست؛ باید بدانیم چه گواهی‌هایی وجود دارند، کجا استفاده می‌شوند و چه کسی مسئول آن‌هاست.</p>
+<p class="byline">نویسنده: <strong>محمدحسین عسگری ثمرین</strong> · Mohammad Hossein Asgari Somarin · Network &amp; IT Specialist · ۲۶ دسامبر ۲۰۲۶</p>
+
+<h2>چرا مدیریت گواهی به مسئله زیرساخت تبدیل می‌شود؟</h2>
+<p>گواهی TLS بخشی از هویت ماشین است و به کلاینت کمک می‌کند سرویس مقابل را اعتبارسنجی کند و ارتباط امن برقرار سازد. انقضای گواهی، نام اشتباه، صادرکننده نامعتبر یا زنجیره ناقص می‌تواند اتصال برنامه، API، پنل مدیریتی یا ارتباط بین سرویس‌های داخلی را مختل کند.</p>
+<p>دامنه مسئله فقط وب‌سایت عمومی نیست. گواهی‌ها ممکن است روی Reverse Proxy، Load Balancer، درگاه VPN، سرویس ایمیل، Hypervisor، تجهیزات ذخیره‌سازی، API داخلی، Container، سامانه‌های توسعه و سرورهای پشتیبان نصب شده باشند. پایش فقط لبه اینترنت ممکن است گواهی‌های مهم دیگری را نبیند.</p>
+<p>راهنمای NIST درباره مدیریت گواهی‌های TLS، موجودی به‌روز، مالکیت روشن، پایش مستمر و مدیریت کنترل‌شده چرخه عمر گواهی را از اقدامات اصلی می‌داند. این اصول حتی برای سازمان‌هایی که راهکار سبک و کم‌هزینه می‌خواهند نیز نقطه شروع مناسبی است.</p>
+
+<h2>۱. قبل از خودکارسازی یادآورها، موجودی بسازید</h2>
+<p>یادآوری تمدید زمانی ارزش دارد که بدانیم چه چیزی باید تمدید شود. برای ساخت موجودی، حداقل سه مسیر کشف را با هم ترکیب کنید:</p>
+<ul>
+<li><strong>نقاط سرویس شناخته‌شده:</strong> نام‌های DNS، سرویس‌های عمومی، Load Balancer، Reverse Proxy، درگاه VPN و سایر نقاط TLS مجاز را بررسی کنید.</li>
+<li><strong>سوابق پلتفرم و پیکربندی:</strong> مخازن گواهی و تنظیمات سرویس روی سرورها، تجهیزات، پلتفرم‌های ارکستریشن و CA داخلی را بررسی کنید.</li>
+<li><strong>سوابق مالکیت و برنامه:</strong> یافته‌ها را با CMDB، کاتالوگ سرویس، مخازن استقرار یا یک فهرست کنترل‌شده تطبیق دهید.</li>
+</ul>
+<p>کشف شبکه به‌تنهایی کافی نیست؛ ممکن است گواهی روی سیستمی آفلاین، پورتی غیراستاندارد یا سرویسی داخلی باشد. بررسی فایل‌سیستم و پلتفرم هم به‌تنهایی ممکن است Endpointهای ثبت‌نشده را از قلم بیندازد. منابع مختلف را با هم تطبیق دهید و هیچ اسکن منفردی را موجودی کامل فرض نکنید.</p>
+<p>برای هر گواهی، Subject و نام‌های SAN، صادرکننده، Serial Number یا Fingerprint، تاریخ اعتبار، الگوریتم کلید و امضا، زنجیره گواهی، محل نصب، سرویس یا برنامه، محیط عملیاتی، مالک مسئول، روش تمدید و تاریخ آخرین اعتبارسنجی را ثبت کنید. گواهی‌های مربوط به سامانه‌های آماده‌به‌کار و بازیابی بحران را نیز در صورت ارتباط وارد موجودی کنید.</p>
+
+<h2>۲. مالکیت را دقیق و قابل پیگیری کنید</h2>
+<p>عبارت «واحد IT مسئول است» برای پیگیری کافی نیست. بهتر است مسئولیت‌ها تفکیک شوند:</p>
+<ul>
+<li><strong>مالک سرویس:</strong> اهمیت کسب‌وکار، پنجره مجاز تغییر و وابستگی‌های برنامه را تأیید می‌کند.</li>
+<li><strong>مجری گواهی:</strong> درخواست، نصب، تمدید یا ابطال را انجام می‌دهد و تغییر را ثبت می‌کند.</li>
+<li><strong>مالک پلتفرم:</strong> نصب صحیح روی تمام Nodeها، Proxyها و تجهیزات مرتبط را بررسی می‌کند.</li>
+<li><strong>تیم امنیت یا PKI:</strong> صادرکنندگان مجاز، سیاست رمزنگاری، حفاظت کلید خصوصی و فرایند استثنا را تعیین می‌کند.</li>
+</ul>
+<p>در سازمان کوچک ممکن است یک نفر چند نقش داشته باشد. نکته اصلی این است که هر گواهی یک مالک پاسخ‌گو و مسیر Escalation مشخص داشته باشد؛ حتی اگر فرد مسئول در دسترس نبود.</p>
+
+<h2>۳. فقط تاریخ انقضا را پایش نکنید</h2>
+<p>پایش انقضا ضروری است، اما کافی نیست. سامانه پایش باید موارد زیر را نیز شناسایی کند:</p>
+<ul>
+<li>تغییر غیرمنتظره در صادرکننده، Subject یا SAN؛</li>
+<li>استفاده از الگوریتم یا اندازه کلید مغایر با سیاست سازمان؛</li>
+<li>زنجیره ناقص، اشتباه یا غیرقابل اعتماد؛</li>
+<li>گواهی نصب‌شده روی Endpoint که در موجودی تأییدشده نیست، یا گواهی موردانتظاری که دیگر دیده نمی‌شود؛</li>
+<li>صدور غیرمنتظره گواهی برای دامنه‌های سازمان، در مواردی که پایش Certificate Transparency کاربرد دارد؛</li>
+<li>شکست فرایندهای تمدید، نصب یا اعتبارسنجی.</li>
+</ul>
+<p>آستانه هشدار باید با طول عمر گواهی، اهمیت سرویس و زمان موردنیاز برای تأیید، استقرار و آزمون جایگزین متناسب باشد. قانون ثابت «۳۰ روز برای همه» ممکن است برای تغییر پیچیده دیر باشد یا برای سرویس خودکار و کوتاه‌عمر هشدار اضافی ایجاد کند. اعلان مرحله‌ای، مالک مشخص و مهلت Escalation تعریف کنید.</p>
+
+<h2>۴. تمدید را یک فرایند استقرار بدانید، نه یک تاریخ</h2>
+<p>از نظر عملیاتی، صدور فایل جدید به معنی تمدید موفق نیست. گردش کار کامل باید تأیید درخواست، تولید یا استفاده مجدد از کلید طبق سیاست، صدور، تحویل امن، نصب روی تمام Nodeهای لازم، اعتبارسنجی زنجیره، آزمون سطح برنامه، به‌روزرسانی موجودی و در صورت لزوم کنارگذاری یا ابطال گواهی قبلی را پوشش دهد.</p>
+<p>در سرویس‌های Cluster یا Load Balanced، همه اعضا را بررسی کنید؛ آزمایش فقط روی Virtual IP کافی نیست. در Reverse Proxy و Ingress Controller، گواهی‌ای را بررسی کنید که واقعاً به کلاینت ارائه می‌شود، نه فقط فایلی که روی دیسک قرار دارد. برای سرویس داخلی، از یک کلاینت نمونه با Trust Store موردنظر آزمون بگیرید.</p>
+<p>خودکارسازی کار تکراری را کم می‌کند، اما نیاز به مالکیت، کنترل تغییر، حفاظت از Secret و بررسی پس از استقرار را حذف نمی‌کند. کلید خصوصی را در Source Control یا پیوست عمومی Ticket قرار ندهید. دسترسی را محدود کنید، عملیات حساس را Log کنید و متناسب با ریسک از Secret Store مدیریت‌شده یا حفاظت سخت‌افزاری استفاده کنید.</p>
+
+<h2>۵. یک مرحله اعتبارسنجی فنی اضافه کنید</h2>
+<p>برای Endpointهایی که مجوز بررسی آن‌ها را دارید، OpenSSL می‌تواند گواهی ارائه‌شده در Handshake را نمایش دهد:</p>
+<pre><code>openssl s_client -connect service.example.com:443 -servername service.example.com -showcerts</code></pre>
+<p>اگر گواهی را در فایل PEM ذخیره کرده‌اید، مشخصات هویتی و تاریخ اعتبار آن را بررسی کنید:</p>
+<pre><code>openssl x509 -in server.pem -noout -subject -issuer -dates -ext subjectAltName</code></pre>
+<p>برای بررسی انقضا در ۳۰ روز آینده می‌توان از این دستور استفاده کرد:</p>
+<pre><code>openssl x509 -in server.pem -noout -checkend 2592000</code></pre>
+<p>این دستورات نمونه‌های عیب‌یابی هستند و ارزیابی کامل PKI محسوب نمی‌شوند. آن‌ها ثابت نمی‌کنند که برنامه واقعاً از همین فایل استفاده می‌کند، تمام اعضای Cluster به‌روز شده‌اند یا کلاینت‌ها زنجیره را معتبر می‌دانند. بررسی گواهی را با درخواست واقعی به برنامه و آزمون Endpoint از شبکه مرتبط ترکیب کنید.</p>
+
+<h2>۶. اثربخشی فرایند را اندازه‌گیری کنید</h2>
+<p>شاخص‌های مفید شامل پوشش موجودی (محل‌های شناخته‌شده در مقایسه با محل‌های کشف‌شده)، درصد گواهی‌های دارای مالک مشخص، تعداد گواهی‌های داخل بازه هشدار، نرخ شکست تمدید، زمان بین صدور تا استقرار تأییدشده و تعداد قطعی‌های ناخواسته ناشی از مشکل گواهی است.</p>
+<p>فقط روی شاخص «صفر گواهی منقضی‌شده» تمرکز نکنید؛ این عدد می‌تواند ناقص بودن موجودی را پنهان کند. پرسش بهتر این است: آیا تیم می‌تواند نشان دهد تمام سرویس‌های حیاتی دارای گواهی شناسایی، مالکیت، پایش و آزمون هستند؟</p>
+
+<h2>یک برنامه شروع ۳۰ روزه</h2>
+<ol>
+<li><strong>هفته اول:</strong> محدوده، اهمیت سرویس‌ها، مالک گواهی و صادرکنندگان مجاز را مشخص و سوابق موجود را جمع‌آوری کنید.</li>
+<li><strong>هفته دوم:</strong> گواهی‌ها را در Endpointها و پلتفرم‌های مجاز کشف و موارد تکراری یا ناشناخته را تطبیق دهید.</li>
+<li><strong>هفته سوم:</strong> هشدار مرحله‌ای انقضا و سیاست را فعال، مسیر Escalation را تعیین و Runbook تمدید را مستند کنید.</li>
+<li><strong>هفته چهارم:</strong> تمدید یک سرویس کنترل‌شده را از ابتدا تا انتها آزمایش کنید، همه نقاط استقرار را بررسی و درس‌آموخته‌ها را ثبت کنید.</li>
+</ol>
+<p>این توالی یک نقطه شروع است، نه زمان‌بندی قطعی برای انطباق همه سازمان‌ها. محیط‌های پرریسک یا تحت مقررات ممکن است به برنامه رسمی PKI و کنترل‌های قوی‌تر نیاز داشته باشند.</p>
+
+<h2>جمع‌بندی</h2>
+<p>دیدپذیری گواهی‌ها بخشی از دیدپذیری زیرساخت است. برنامه قابل‌اعتماد، کشف را به مالکیت، پایش را به Escalation و تمدید را به آزمون واقعی سرویس متصل می‌کند. هدف صرفاً عبور نکردن از تاریخ انقضا نیست؛ هدف این است که بدانیم سازمان به کدام هویت‌های ماشینی وابسته است و در زمان نیاز چگونه آن‌ها را ایمن تغییر دهیم.</p>
+<p>برای مطالعه مرتبط درباره اعتبارسنجی خود سامانه مانیتورینگ، مقاله <a href="/blog/network-observability-silent-failures.html">شبکه‌ای که هشدار نمی‌دهد، لزوماً شبکه سالمی نیست</a> را بخوانید.</p>
+
+<h2>منابع</h2>
+<ol class="sources">
+<li><a href="https://www.nist.gov/publications/securing-web-transactions-tls-server-certificate-management">NIST، راهنمای Securing Web Transactions: TLS Server Certificate Management (SP 1800-16)، سال ۲۰۲۰.</a></li>
+<li><a href="https://www.nccoe.nist.gov/publication/1800-16/VolB/index.html">NIST NCCoE، جلد B از SP 1800-16؛ توصیه‌های مدیریت گواهی TLS.</a></li>
+<li><a href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/">CA/Browser Forum، الزامات پایه گواهی‌های TLS.</a> هنگام تدوین سیاست، نسخه جاری و الزامات برنامه‌های ریشه و مرورگرهای مرتبط را بررسی کنید.</li>
+</ol>
+<p><strong>نویسنده:</strong> محمدحسین عسگری ثمرین — Network &amp; IT Specialist. این مطلب راهنمای عمومی فنی است و جایگزین سیاست اختصاصی PKI یا ارزیابی امنیتی سازمان نمی‌شود.</p>
+<p><a href="/blog/">← سایر مقالات فنی</a> · <a href="https://mowhmmdh.github.io/en-blog/certificate-visibility-infrastructure-security.html">English version</a></p>
+</main></body></html>
