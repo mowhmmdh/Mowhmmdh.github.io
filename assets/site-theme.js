@@ -19,6 +19,10 @@ function theme(mode){
 
 function bind(){
   document.querySelectorAll('.theme-toggle').forEach(b=>{
+    const light=root.dataset.theme==='light';
+    b.textContent=light?'☀':'☾';
+    b.setAttribute('aria-label',light?'فعال‌کردن حالت تیره':'فعال‌کردن حالت روشن');
+    b.setAttribute('aria-pressed',String(light));
     if(b.dataset.bound)return;
     b.dataset.bound='1';
     b.addEventListener('click',()=>{
@@ -54,15 +58,29 @@ function bind(){
 
 let saved=null;
 try{saved=localStorage.getItem(KEY)}catch(_){}
-// Default to the site's dark palette. Several technical articles have dark, page-specific
-// surfaces; auto-applying a light OS preference would mix dark backgrounds with light-theme text.
-theme(saved||'dark');
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
-document.addEventListener('click',e=>{
-  if(e.target.closest('.menu-open'))return;
-  document.querySelectorAll('.menu-open').forEach(n=>n._mhaClose?.());
-});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')document.querySelectorAll('.menu-open').forEach(n=>n._mhaClose?.());
-});
+// The CSS default is dark; apply only an explicit saved preference before first paint.
+if(saved==='light'){
+  root.dataset.theme='light';
+  root.classList.add('theme-light');
+}else if(saved==='dark'){
+  root.removeAttribute('data-theme');
+  root.classList.remove('theme-light');
+}
+const bindInteractions=()=>{
+  bind();
+  document.addEventListener('click',e=>{
+    if(e.target.closest('.menu-open'))return;
+    document.querySelectorAll('.menu-open').forEach(n=>n._mhaClose?.());
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape')document.querySelectorAll('.menu-open').forEach(n=>n._mhaClose?.());
+  });
+};
+const scheduleInteractions=()=>{
+  window.setTimeout(()=>{
+    if('requestIdleCallback'in window)window.requestIdleCallback(bindInteractions,{timeout:2500});
+    else bindInteractions();
+  },1800);
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scheduleInteractions,{once:true});else scheduleInteractions();
 })();
