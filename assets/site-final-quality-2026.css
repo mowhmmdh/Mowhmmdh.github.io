@@ -480,7 +480,7 @@ main#main-content > section.auto-discovery > div.discovery-grid > a.discovery-li
 
 /* Visual repair pass — prevent stacked mobile CTAs from covering page content. */
 @supports selector(body:has(.q-conversion)) {
-  body:has(.q-conversion) .q-mobile-cta { display:none !important; }
+  body:has(.q-conversion, .conversion-cta, .seo-conversion-cta, .service-cta, .vt-conversion-cta) .q-mobile-cta { display:none !important; }
 }
 @media (max-width:760px) {
   body { padding-bottom: env(safe-area-inset-bottom, 0px); }
