@@ -339,3 +339,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
   body{background:#fff!important;color:#111!important}
   .site-nav,.nav-actions,.q-mobile-cta,.q-progress{display:none!important}
 }
+
+
+/* Long-form rendering optimization: skip off-screen article blocks until needed. */
+@supports (content-visibility: auto) {
+  main .article > :nth-child(n+7),
+  main article.article > :nth-child(n+7),
+  main .auto-related,
+  main .seo-conversion-cta,
+  main .q-discovery,
+  main .q-conversion {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 220px;
+  }
+}

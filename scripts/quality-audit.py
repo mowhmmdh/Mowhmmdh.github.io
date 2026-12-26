@@ -144,8 +144,34 @@ def check_jsonld(page: Path, parser: Audit):
         flattened = json.dumps(data, ensure_ascii=False)
         if BAD_ENGLISH.search(flattened):
             ERRORS.append(f'{page}: malformed English identity in JSON-LD')
-        if '@type' in flattened and 'BreadcrumbList' in flattened and page.name != '404.html':
-            pass
+
+        # Validate page-level structured-data URLs on nested English content pages.
+        rel = page.as_posix()
+        if rel.startswith(('en-blog/', 'en-vintech/')):
+            expected_url = BASE + '/' + rel
+            def walk_json(value):
+                if isinstance(value, dict):
+                    yield value
+                    for child in value.values():
+                        yield from walk_json(child)
+                elif isinstance(value, list):
+                    for child in value:
+                        yield from walk_json(child)
+            for node in walk_json(data):
+                node_type = node.get('@type')
+                node_types = node_type if isinstance(node_type, list) else [node_type]
+                if any(kind in ('Article', 'WebPage') for kind in node_types):
+                    node_url = node.get('url')
+                    if node_url and node_url != expected_url:
+                        ERRORS.append(f'{page}: JSON-LD {node_type} URL mismatch: {node_url} (expected {expected_url})')
+                if 'BreadcrumbList' in node_types:
+                    elements = node.get('itemListElement') or []
+                    if elements:
+                        last_item = elements[-1].get('item') if isinstance(elements[-1], dict) else None
+                        if isinstance(last_item, dict):
+                            last_item = last_item.get('@id') or last_item.get('url')
+                        if last_item and last_item != expected_url:
+                            ERRORS.append(f'{page}: breadcrumb URL mismatch: {last_item} (expected {expected_url})')
 
 
 for page in PAGES:
